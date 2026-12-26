@@ -246,13 +246,61 @@ h2.sec[id]{scroll-margin-top:78px}
   border-radius:999px;padding:9px 15px;font-weight:700;min-height:44px}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.switch .knob{transition:none}}
+
+/* osso/carne/pele na calculadora */
+.harvest{display:grid;gap:10px;margin:12px 0 4px}
+@media(min-width:640px){.harvest{grid-template-columns:repeat(3,1fr)}}
+.harvest-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:7px}
+.harvest-card.ok{border-color:var(--moss)}
+.harvest-card.warn{border-color:var(--amber)}
+.harvest-card.bad{border-color:var(--red)}
+.harvest-head{display:flex;align-items:center;gap:10px}
+.harvest-head h3{margin:0;flex:1;min-width:0}
+.harvest-head .orig{margin:0}
+.harvest-card p{margin:0;color:var(--muted);font-size:.94rem}
+.harvest-card .effect{font-weight:800;color:var(--ink);font-size:1rem}
+.harvest-card .impact{margin-top:auto;padding-top:9px;border-top:1px solid var(--line);font-weight:700;color:var(--ink);font-size:.94rem}
+.harvest-card .impact .r{color:var(--red)}
+.harvest-card .impact .w{color:var(--amber2)}
+.harvest-card .impact span.sub{display:block;color:var(--muted);font-weight:600;font-size:.88rem;margin-top:2px}
+.verdict-tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;border:1px solid var(--line);color:var(--muted);align-self:flex-start}
+.verdict-tag.ok{color:var(--moss);border-color:var(--moss)}
+.verdict-tag.warn{color:var(--amber2);border-color:var(--amber)}
+.verdict-tag.bad{color:var(--red);border-color:var(--red)}
+/* mapa de tecnologias */
+.cost{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cost .pt{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 9px 1px 5px;font-size:.82rem;font-weight:800;color:var(--ink)}
+.cost .dot{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.35)}
+.dot.r{background:#d95f4b}.dot.g{background:#7fae5c}.dot.b{background:#5b8fd6}.dot.soul{background:#b48ad6}
+.tech-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 4px;color:var(--muted);font-size:.9rem;font-weight:700}
+.tech-legend span{display:inline-flex;align-items:center;gap:6px}
+.tech-legend .dot{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.35)}
+.tech-list{display:grid;gap:10px;margin:12px 0 4px}
+.tech-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;text-align:left;width:100%;color:var(--ink)}
+.tech-card.sel{border-color:var(--amber)}
+.tech-card .tc-head{display:flex;align-items:flex-start;gap:10px}
+.tech-card h3{margin:0;flex:1;min-width:0}
+.tech-card .orig{margin:0}
+.tech-card .pre{color:var(--muted);font-size:.9rem;margin:7px 0 0}
+.tech-card .pre b{color:var(--teal)}
+.tech-card .unlocks{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.9rem}
+.unlock-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:.86rem;font-weight:700;color:var(--ink)}
+.unlock-chip.plain{padding-left:10px}
+.tech-detail{border-color:var(--amber);margin:14px 0 4px}
+.tech-detail h3{font-size:1.25rem}
+.tech-detail .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.tech-detail .path .arr{color:var(--muted);font-weight:800}
+.path-chip{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:700;min-height:40px;font-size:.9rem}
+.path-chip.cur{border-color:var(--amber);color:var(--amber2)}
+.tech-detail p{color:var(--muted)}
+.tech-detail p b{color:var(--ink)}
 /* bottom nav (iOS tab bar) */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg);
   border-top:1px solid var(--line);padding-bottom:var(--sab)}
-.bottomnav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
-.bottomnav button{background:none;border:0;color:var(--muted);padding:7px 1px 6px;font-size:.68rem;
+.bottomnav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr)}
+.bottomnav button{background:none;border:0;color:var(--muted);padding:7px 0 6px;font-size:.62rem;letter-spacing:0;white-space:nowrap;
   font-weight:700;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottomnav button svg.ic{width:24px;height:24px}
+.bottomnav button svg.ic{width:22px;height:22px}
 .bottomnav button.on{color:var(--amber2)}
 mark{background:var(--amber);color:#1c1305;border-radius:3px;padding:0 2px}
 .tap-hint{color:var(--muted);font-size:.9rem;margin:0 0 12px}
@@ -409,6 +457,7 @@ mark{background:var(--amber);color:#1c1305;border-radius:3px;padding:0 2px}
   <section class="view" id="view-recipes"></section>
   <section class="view" id="view-npcs"></section>
   <section class="view" id="view-skulls"></section>
+  <section class="view" id="view-tech"></section>
   <section class="view" id="view-more"></section>
   <section class="view" id="view-map"></section>
   <section class="view" id="view-item"></section>
@@ -455,7 +504,7 @@ var UI = {
   badges:{pt:["Busca instantânea","Calculadora de caveiras","Quem vem hoje?","PT padrão · EN no topo"],
           en:["Instant search","Skull calculator","Who visits today?","PT default · EN on top"]},
   nav:{home:{pt:"Início",en:"Home"},recipes:{pt:"Receitas",en:"Recipes"},npcs:{pt:"NPCs",en:"NPCs"},
-       map:{pt:"Mapa",en:"Map"},skulls:{pt:"Caveiras",en:"Skulls"},more:{pt:"Guia",en:"Guide"}},
+       map:{pt:"Mapa",en:"Map"},skulls:{pt:"Caveiras",en:"Skulls"},tech:{pt:"Tech",en:"Tech"},more:{pt:"Guia",en:"Guide"}},
   quickTitle:{pt:"Consulta rápida",en:"Quick reference"},
   loopTitle:{pt:"O loop do jogo",en:"The core loop"},
   loopLead:{pt:"Você é um coveiro medieval que quer voltar para casa pelo portal. Para isso, gira uma engrenagem só: cadáveres viram qualidade, qualidade vira fé e dinheiro, e dinheiro + pontos de tecnologia abrem o próximo sistema.",
@@ -484,6 +533,8 @@ var UI = {
   techTitle:{pt:"Tecnologias prioritárias",en:"Priority technologies"},
   techLead:{pt:"Pontos verdes vêm de natureza/organismo, vermelhos de trabalho manual e azuis de cemitério/alquimia/escrita. Estude itens novos na mesa de estudo: é a fonte mais rápida no começo.",
             en:"Green points come from nature, red from manual work, blue from graveyard/alchemy/writing. Study new items at the study table — the fastest early source."},
+  techMapTitle:{pt:"Mapa de tecnologias",en:"Technology map"},
+  techMapLead:{pt:"Todas as tecnologias dos 8 ramos do jogo, com custo em pontos vermelhos, verdes e azuis, pré-requisitos e o que cada uma destrava. Busque pelo nome (PT ou EN) ou pelo item que você quer liberar, filtre por ramo e toque numa tecnologia para ver o caminho até ela e o custo total do caminho.",en:"Every technology in the game's 8 branches, with red, green and blue point costs, prerequisites and what each one unlocks. Search by name or by the item you want to unlock, filter by branch, and tap a technology to see the path to it and the path's total cost."},
   moreTitle:{pt:"Guia do jogo",en:"Game guide"},
   moreLead:{pt:"Progresso do início ao fim, cemitério e cadáveres, igreja, fazenda, dungeon, DLCs e dicas — tudo num lugar só. A calculadora de caveiras tem aba própria, em Caveiras.",en:"Progression from start to finish, graveyard and corpses, church, farm, dungeon, DLCs and tips — all in one place. The skull calculator has its own tab, under Skulls."},
   graveTitle:{pt:"Cemitério, cadáveres e túmulos",en:"Graveyard, corpses & graves"},
@@ -774,6 +825,39 @@ var VILLAGERS = [
   d:{pt:"Zumbi inteligente preso na zona de sacrifício: ensina a ressuscitar zumbis trabalhadores.",en:"Intelligent zombie imprisoned in the sacrifice zone: teaches raising zombie workers."}},
  {id:"barman",loc:"talking-skull",name:"Barman",pt:"Barman",tag:{pt:"DLC Stranger Sins",en:"Stranger Sins DLC"},
   d:{pt:"Barman da sua taverna Talking Skull, a leste da vila (DLC Stranger Sins).",en:"Barman of your Talking Skull tavern, east of the village (Stranger Sins DLC)."}},
+ {id:"koukol",loc:"koukol",name:"Koukol",pt:"Koukol, o corcunda",aka:"corcunda hunchback Koukol servo servant colar necklace Fortaleza da Montanha Mountain Fort",
+  tag:{pt:"Noite · Forte da montanha",en:"Night · Mountain Fort"},
+  when:{pt:"Só à noite, do entardecer até o amanhecer, a oeste da entrada da Fortaleza da Montanha (cerca de uma tela a oeste do portão, ao norte/acima e à direita do Lenhador). De dia ele se recolhe para a torre ao norte e não é encontrável ali.",
+        en:"Only at night, from dusk until dawn, west of the Mountain Fort entrance (about one screen west of the gate, above and to the right of the Woodcutter). By day he retreats to the tower to the north and can't be found there."},
+  d:{pt:"O corcunda servo do Lord Comandante da Fortaleza da Montanha. Ele só aparece depois de avançar na missão do colar da Ms. Charm (falar com o Snake) e perguntar ao guarda do portão da Fortaleza da Montanha sobre o Koukol — sem isso, o lugar fica vazio mesmo à noite. É ele quem conta que o colar é impossível de recuperar. Também vende armas e armaduras, incluindo a Espada damasco com gema (atalho para a missão do Snake).",
+     en:"The hunchback servant of the Mountain Fort's Lord Commander. He only appears after progressing Ms. Charm's necklace quest (talk to Snake) and asking the Mountain Fort gate guard about Koukol — without that, the spot stays empty even at night. He is the one who tells you the necklace can't be recovered. He also sells weapons and armor, including the Damask sword with gem (a shortcut for Snake's quest)."}},
+ {id:"smiler",loc:"morgue",name:"Smiler",pt:"Smiler",aka:"Smiler almas souls Better Save Soul",tag:{pt:"DLC Better Save Soul",en:"Better Save Soul DLC"},
+  when:{pt:"DLC Better Save Soul: na sala das almas, pela linha de missões do Euric.",en:"Better Save Soul DLC: in the Souls room, through Euric's questline."},
+  d:{pt:"Alma da DLC Better Save Soul ligada ao Euric: pede uma torta de frutas vermelhas e destrava o Curador de Almas e depois o Portal de Almas. Falar com ele também libera o ramo Espiritualismo das tecnologias.",
+     en:"Better Save Soul soul tied to Euric: asks for a berry pie and unlocks the Soul Healer and later the Soul Portal. Talking to him also opens the Spiritualism technology branch."}},
+ {id:"marquis",loc:"refugee-camp",name:"Marquis Teodoro Jr.",pt:"Marquês Teodoro Jr.",aka:"Marquis Teodoro refugiados refugee Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  when:{pt:"DLC Game of Crone: aparece na sua casa depois de desbloquear a igreja e passa a morar no acampamento de refugiados.",en:"Game of Crone DLC: appears at your home after unlocking the church and then lives at the refugee camp."},
+  d:{pt:"Aristocrata em perigo e líder dos refugiados: você constrói e melhora o acampamento para ele e os outros moradores, e o destino do acampamento passa por ele no fim da DLC.",
+     en:"Aristocrat in danger and leader of the refugees: you build and improve the camp for him and the other residents, and the camp's fate goes through him at the end of the DLC."}},
+ {id:"cook",loc:"refugee-camp",name:"Cook",pt:"Cozinheira",aka:"Cook cozinheira receitas culinaria Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  d:{pt:"Cozinheira do acampamento de refugiados (DLC Game of Crone): vende os grupos de receitas da DLC (petiscos, legumes, leite, lentilha, bolinhos, geleias e queijo) e pede duas colmeias para o bolo de mel.",
+     en:"Refugee camp cook (Game of Crone DLC): sells the DLC recipe groups (snacks, vegetables, milk, lentils, patties, jelly desserts and cheese dishes) and asks for two bee hives for the honey cake."}},
+ {id:"undertaker",loc:"refugee-camp",name:"Undertaker",pt:"Agente funerária",aka:"Undertaker agente funeraria lapides avancadas Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  d:{pt:"Agente funerária do acampamento de refugiados (DLC Game of Crone): vende as tecnologias de lápides/cercas/estátuas avançadas por moedas de prata (veja o ramo Teologia no mapa de tecnologias).",
+     en:"Refugee camp undertaker (Game of Crone DLC): sells the advanced gravestone/fence/statue technologies for silver coins (see the Theology branch in the technology map)."}},
+ {id:"alaric",loc:"refugee-camp",name:"Master Alaric",pt:"Mestre Alaric",aka:"Alaric vampiro vampire Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  d:{pt:"Morador do acampamento de refugiados, dentro de uma tenda: peça central da linha dos vampiros da DLC Game of Crone. O segredo dele é o que atrai a Lady Beatrice.",
+     en:"Refugee camp resident, inside a tent: central to the Game of Crone vampire questline. His secret is what draws Lady Beatrice."}},
+ {id:"moneylender",loc:"refugee-camp",name:"Moneylender",pt:"Agiota",aka:"Moneylender agiota emprestimo Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  d:{pt:"Agiota do acampamento de refugiados (DLC Game of Crone), com linha de missões própria entre os refugiados.",
+     en:"Refugee camp moneylender (Game of Crone DLC), with his own questline among the refugees."}},
+ {id:"tanner",loc:"refugee-camp",name:"Tanner",pt:"Curtidor",aka:"Tanner curtidor couro Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  d:{pt:"Curtidor do acampamento de refugiados (DLC Game of Crone): vende itens de couro e tem linha de missões própria, envolvendo o filho dele.",
+     en:"Refugee camp tanner (Game of Crone DLC): sells leather goods and has his own questline, involving his son."}},
+ {id:"beatrice",loc:"home",name:"Lady Beatrice",pt:"Lady Beatrice",aka:"Beatrice inquisidora inquisitor Game of Crone",tag:{pt:"DLC Game of Crone",en:"Game of Crone DLC"},
+  when:{pt:"DLC Game of Crone: aparece na sua casa (Sweet Home) na manhã depois de você falar com o Mestre Alaric sobre o segredo dele; depois some e volta em eventos da DLC.",en:"Game of Crone DLC: appears at your home (Sweet Home) the morning after you talk to Master Alaric about his secret; then vanishes and returns in DLC events."},
+  d:{pt:"Inquisidora da DLC Game of Crone, procurando o Marquês Teodoro Jr. e os refugiados. Ela pede ajuda para levantar um exército de carniçais com Emulsão da morte — aceitar ou recusar muda o final da DLC (o Koukol entra nessa escolha).",
+     en:"Game of Crone inquisitor, hunting Marquis Teodoro Jr. and the refugees. She asks for help raising an army of ghouls with Emulsion of death — accepting or refusing changes the DLC ending (Koukol is part of that choice)."}},
  {id:"euric",loc:"morgue",name:"Euric",pt:"Euric",tag:{pt:"DLC Better Save Soul",en:"Better Save Soul DLC"},
   d:{pt:"Alma penada da DLC Better Save Soul, ligada ao necrotério: ajude-o curando almas com órgãos.",en:"Tormented soul from Better Save Soul, tied to the morgue: help him by healing souls with organs."}}
 ];
@@ -840,6 +924,9 @@ var LOCATIONS = [
  {id:"camp",cat:"poi",x:80,y:40,pt:"Acampamento cigano",en:"Gypsy camp",
   d:{pt:"Nordeste da vila: acampamento do Barão cigano, a caminho do forte da montanha.",
      en:"Northeast of the village: the Gypsy Baron's camp, on the way to the mountain fort."}},
+ {id:"koukol",cat:"poi",x:75.5,y:24,pt:"Koukol, o corcunda (só à noite)",en:"Koukol, the hunchback (night only)",
+  d:{pt:"A oeste da entrada da Fortaleza da Montanha, cerca de uma tela a oeste do portão — ao norte/acima e à direita do Lenhador, acima do acampamento cigano. O Koukol só fica aqui à noite, do entardecer até o amanhecer, e só depois de avançar na missão do colar da Ms. Charm e perguntar ao guarda do portão da Fortaleza sobre ele. De dia ele se recolhe para a torre ao norte e não é encontrável aqui.",
+     en:"West of the Mountain Fort entrance, about one screen west of the gate — above and to the right of the Woodcutter, above the gypsy camp. Koukol is only here at night, from dusk until dawn, and only after progressing Ms. Charm's necklace quest and asking the fort gate guard about him. By day he retreats to the tower to the north and can't be found here."}},
  {id:"mountain-fort",cat:"poi",x:81,y:20,pt:"Forte da montanha",en:"Mountain fort",
   d:{pt:"Nordeste da vila, ao norte do acampamento: forte guardado no alto da estrada da montanha.",
      en:"Northeast of the village, north of the camp: a guarded fort up the mountain road."}},
@@ -867,6 +954,7 @@ function npcInitials(n){
 }
 /* Retratos reais dos NPCs (wiki oficial), embutidos em data URI (WebP lossless). */
 var NPC_ICON = {"adam":"data:image/webp;base64,UklGRqQCAABXRUJQVlA4TJcCAAAvWcAdEP/AoJEkRXN890wK3r+Dt8PM/EJU2LZVXTzYbwAPG0ZDD8MwfBg+fMg0sq1Wl3zlk6T+JXVQAhKJRMIPM/MfEKSj/hGJjr3Az6EBDQHgSRoD5QfASYF5JEZOoXvTf8Qc05zHDDnQbsNwH9lrenV1bI5HuS/5X4J1GKjbtl61rVAuKgWcQsBBNTa8/3Mi4/SmX+05a0X0fwKqv2qHB8soMD4YKJ/AxCMTgfIZsxP3oHQCEyMTMB6eCJTOszDenQDV0tGJEXgHxuxECY34IJTNZmDi2Yu6ZC/qsxDYLJXe3eaiXrKLurnrLZXO3aLOwEWARR0JdJZKYGJk8wXoXewF2ByZCJTLSOCF7868ZGf0hcBI+VxUUFAtm4bAO4HeF2Dz4iZAb66hPBpWAyOBzs2L3+iFi5ududWG8rgSeCcQ7dwOdkbhncCV0mhYPTLYecl2Dh5ZbSiLG1cgcCO6OthlB1ejELgCN8pjvzoYvQKDvYMA0cHVW7YkGgZXb+hgtHUHg2Rbo4OrN3SwoRxWb6hGa1s1HmzV2uiqgpZDZ8PqjcFo+8nRQVht6CyHxSZ75OQjZBdLYnOxd2Z3srU+2HpyB72Lm2Wxn0nUnmw4oq21iZktWw6Bkc3OVxLRWm3YAahGE690lgcEdvDFhpwCRBP3emdKYUZzkIAvNsBOowl4BWZ6S2MPr0D6xFdgxmxJvKGwi9kj3p15oxfKAWbemIlqfTiqdTaq8MZM9dP/zmAGErXaANoa1TYLtYkZqH7J39n+yUQD1J7c1e5qIfFk9Uv/3s4moPVkFLRWAc6WzId6NmUrUlb1w9LRs0+S1bMf6tlySXi3OujdRLl8zSaOJL5mSydRPZgoG0hA9YkJqH7539m/+gEA","astrologer":"data:image/webp;base64,UklGRmYDAABXRUJQVlA4TFoDAAAvWcAdEI/BKAAAM8d5BbynC6x/Ett2DbaRbSt53xXI6IUG6INCqBIiQiJ3d0cCABBNtu266T893ry5Zm/+AwAgSf6LoXI0pIm0rPBv/RcrrZXTKC1GAD6q9GnaT47rZ99OpvFu25++DsLtFtEjaR6BcgpLabIQ8H+AUEScHfIhc+cupdx11+J9AAOcROaNohtGk8irYf1DRwvreveugP24+c+Xb5ZIRCLBzxMMwigUxCn7TxhoS5Kk2LEOiJl1RiOWRjiH/v/v2qp76Zx+2r03IqL/jhxJcqKsSzIGmsGsecLgL9t0hdSSjtYNRiHQ2lE/Oho3QpKFTOioGx0T0jmw73YWiFIzWodE21JzGdJaLzqSsW0yN4GydNSLsXv8DHuMrRkbRPIhORvUjAl77LhdzL47HjGhXuzROieyo+YVnNi6R62Ys0dqJ87Npx4R66kVpybY8cA017xdE5xaKzp0zh6NIxt3jAeAOad21IvWU1tBj9h2j9ZSLVNXmT+ve+xSGgJx6h0wtT70QEfjnNbShs5pTLB0wdS60PNq/MbXOmTkBnM20CGtGyRhqaZR1oVbOpI5NhmNrY1JHJuEjgVLoSb0PJHTGFf9UIg15EBtePWaKI2tHXtsCx3xDOMTmuDBqXWg59JX444UJgyBsQATYjVRlkI9eAJehfheSXPZCBmiSXgw2oI7UpPrT8+rUXq+0RuTMSG2D9Fk6CJkKdSBNMwLehL03Di2MZqOTahprhqb1p+0nyzBQm5s3AjR2FayNNqeGnBpMnKeiM/kBvmT+YNhXrr+fBP7nvjmnZ5H74Aklg1in8YK1xu9t/R0PqjJ0CTkVu6L1+veqevNHUmABI8hsWvBD8x34rOQzDtWnd8jpXV+NH9/lFc/GZ+WKxyw3oBZZr44/Ym8cc4ZH744c5plwPoDM4/RZ+DFTz+MZxHb39BPX3wGYn0D6gBoBHrgU/3I8inAM5Fk1IN0QGNfnAfZuyYkr0in1oZYez73UngV4IK8nvpwR2nt87mqkHfBHbXhUY3fpS599ZZIFIXUpq46f6YpX/1bIK9Ar4z1xH8SVpk/KZDauKZ8biWrEY8uSEa+obkseLROgOaf3gl7VEuf7wPqBHxhSPnbXt63sqxQLISQFeXftAA=","barman":"data:image/webp;base64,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","beekeeper":"data:image/webp;base64,UklGRqADAABXRUJQVlA4TJQDAAAvWcAdEEfBJgCANLhbBS7vn4pr7qvBtpEkRX3o0YP9NuWfzwfAzBLrSJKV7FNcf4lC88/G3R3mPwAQqyB8PQQQ+YNhUtrF0snnPx7Y3YaE29Ttlokj50vgGFOtNymTqoiGEF0mqkJ0kXJwk4EH8bDZns+//Y7/cF8/8jPLtrmA6xJM4SNIqfwxSXCrwm3IQN3atiuNA1OyVUPmkzKfhEAEBzz/U/TTpMbyq5v7juj/BGT/5XD1hcvG5MD6k7BKLhHVIbm2N+5aotLSu3ZIrtRlocPZtdDEFlXYRez6tcP+vRuAlctBB6DzArUFjC3Qd2sH2L/3A7ByOXTqQO9agImWuNOWxpkBWNv1oLoUtNN+oOtjc9IJMzAxM9F3qch7d9q7chk0O23fYtOy8mM/sKdzYP/RO7Cnc2Dlm5GWiC6FnTbGt7br7VZ+7Dv5GOjcM9D74cqut5uJvAlLYaCl1+43jUwD0PXwYd8pwERkoj99H1gGoLs4EZuZgRkwDhdGZ2AXYSICK7Orvm2xmRn2AzoRdzrx1jZOGGd2jXFmIjKxJMDkRPsWm5mJmV0Dxum3zvyeWowzsDK7+lt2urZxBiZm4m5iJjYzEzqzc2Ltyuyb3jJYJ2eg2cFEEydmYJ3MvvWtyimAwDN+IQQKYHmUhLPPjAd19OCoHiCcLVkUJVScK3lmvABKzlWULIeSWr3kMD7zK/nMYbykVkuWQsHR2ooLdHxOHrykovZowXKoPVqrFQEoOejo4RQCUFGrR2uXwoOBilqFQJUs+cV4gJIquQ0VtQqBB5dAwblASYXq0ZJflGitVpRsw7mC5QBaEoCKEy1R/dOKAJTUViyJCg1UnFTAUa0NmDxXEdCK5XAUAqnaVPoowEmgQpdBSaCi9mjtOT2qtUe1VlN6tLYiUPJ3V5BSSIHqMVmrkKrQVMESgAoIFJQEoAJMkgwUQKACAksACsLZkwIIyYqQLICSk3RBdrW3DIqzG199QYtPaglsLM5mV33L9KCjbnzhVVAAzz4kN46HUd14bWPyr9PrAx3d+OirL+jPL3xQNx7cmF39tYx+B9DUo6nAyTacquZs1Oxbfm7LSbgJ8OiJ/lS3wIMp1Zx7f5h928sCbB+efhq2cAte1XtzIJVjEuDeG7Llpuh98o48mZEn7zC5dH6YXezZnBv1h98qx7PZJ3OK5FIpkjmfgZylk5N9aQ5k3/iWQQ5kN/qW/SMn","bishop":"data:image/webp;base64,UklGRo4EAABXRUJQVlA4TIIEAAAvWcAdEL/BJgCANLh7AOvfjA/mmoNxJNlK3ke/6xWXLMg/E7i7C9vItpXc7xI5EpJRJiXRCgVQAaE78x8AIHcpwGCwRjEBxY+D8A/amLln26WiwblitEWwJGMLodE3brb/BCVg/rm/RdSO2DV5S0BaGJ9YrBAHHFPcMIKcUJ/8u3AeBNh/fWot8+x5PiTpiQAAhhegQufZoLUDxilCqF9PwnEQ3g9Gte8sCCIY+NkoEyAZKGrbNieNRAhquhLSjhubC9qyV6rnf2jz9Q/aEGdfniei/27cRnIkdqLdPjPRmS8c/N06BXGf31YFY2EkNFkT6zqZCJqsefUVBR2P+jRX0W9aPXrtoxGOIpusKfWeeK6L5WMy10IEjWLT7CgrnqzEb5eCnKTcsjSh+nRtTp/fKjnveXQLRBAEhSffk/PbJSmSMKknktHfLgULtRqPUpml2ue3SkbJIpkdWJoUGb9V4MI7RlZXulwsHXnvJQc0yzIYvjRCxlCNlWMXjh3Jl6Ga0Ug0RYuSDN0kMzTuCyWHNlW/AVZkwICMcsfEOeiqK36rDIhgxTf1ezKqK6IY8FulIE7ON/VQ/U5L/aYOWNGnKVo0S4uMgjh9MgN0xxno03Wf76Ch31xJ8GTXFd9ZoU8m5X61aKoOLZJgRfKGggKsSErN+C3RAc6dsiWCAfFckwsiGBDllnsvyYD6Xfjz7n51UbecElV4dGGLAbEjA7rGigGHLny05FfSJ6de5/oiPKd/CTV7a3AKlGxZWDAgY5VM1wF9Fm4puVcD76zZxUtlu93BxWVZo5y33lISGFqyUPtkFGSUZESpJUMDJTe+M2efkh3FM+7urd0tM24sCa43OmVhi+IHWugdybe8SfsVrY/OuCXhZofkojjco5y33nhLEkCSlmxpcahsKUlKSGqmyS3q2r8U8AKzWiVFzoy33ljSYVMJqFZG7HzrjJwkrI1VtwTWP+lrvciZkAMRzCgZqhCFKsyIMgfGQgO9q19SzJkQ3B3PtUa5MILX7uS4Z1KABvXGGR3uKJneZVRLe45NwoJja8BzkkxM+aGzR0nxIFS959oZU9aUbJwy49r3VC3ckgRNVlcpQPCWKODHp0tw6IwIbwwu1C3VeL3mySQrgzdWbezwvGRXmdftwR0XVj/Lr50SWDsldiafVuy4ABqAn1HPk5Mw2LX6eVgytIOWVD9du/as1tieB7xeJ3SdcDXpGWXbrj1zoMOU5D45UFA9k47VrsfWhppN6pLT9ZOXdP2oHvnZMz/bs5OMWsQ57PAB6Drg07TrG1830IhkPnAKtD2y55lte7Y9s+h1aHsKBLVa9frYOCfkyZxwCnwU4EjtemTPI6u7U+DYN2rz1RU7AFdMgHhP475tSeaUhNWq2y+1qjNgCpwyYU614tG2XcyTsxCPYsqxUTTFfM8AOky5qvwuefDIOAFtH5xTjSkdDoA9oQ77jB3f9UwAjWBH8dtkwBytmlONoc23z0hWrAmcMgc262RHFM22/xVU/kcTz6W6a44Ba3hWc566+7kN9Q/EAQ==","captain":"data:image/webp;base64,UklGRg4DAABXRUJQVlA4TAEDAAAvWcAdEP/AKAAAM2ffbPevsQTrYDzdhG0kW23w3oWEhFADtdMLobwUeg3byLZSvQx3CqFsOrPI+RrMfwAAuuJzjkhHaIFwR1klaWd4CRigGaEJgWVR4zWJreEfQX9EV7hVZzP223pg15mBjA2t0vNBT2d+p396Of+PEe4cmu8FBlq2bcdtIwIgJXeSmYS2wn7+4wQkZ9kyvpKqcyL6PwHNX7jjjbWkut0Y1frRTV1uVI3WjW4uNypFDdRLQJcblRs1UDujylWtm4AuwKhyVUEBNgM1k48qaFauk4AugJa4eRNAAzWSL5zc5MYzJxe2Ym0EVHuvnSmduda7qYH6GFiA3s2T56Jq7wIM1MrowsDmApw8owuwObAwWh8QUM16N3XhJGxqb7apgeZL3jMIqI4OvLLSe7IXXhkY3dRAtEYg6z0DP4oAvVmgPgKwq5OjA5sL7558FzYHRiejGqiJgCYn9cKmji7AuwCjmzqZbIkGaiGgLZC8AC+ubB+EZ5NtMRqogYAmM1B99sWVgw/Fg/BssgMyjQZqQVu6ouojKwujsPJI8mAGyZZ60KRmB/VoUjcX9JHkwaMHO5LQotFADSRbQKMHj+pBTW4+m+yAg0eTRyHZ8v0FNNmiHS0BjR7UDng2eTD5iw4NdOhkNBkNfH/RyWRHoAX0Jx06mR1NtkQDLTo5G62HaEsg2dIBGr2QJVuiyQDMXpjc/e5AdfLCbCDTlo4WvQD6Ziruzk6WAs2nvG+7mc7ult68pS1ml2LWfNJ7BiXQrC3q7KTORt8sTV7orYUnXpm8sBvNfhOdna7OBrLobqZP1MDKwCvwRDIL6HxzElSfeKV3YKUGYGVAYSUZUO34CfyiQzNYGeiFleZT37t8JTALSf1dVA3MapbXA6wMrER3ZzUApQCo7kZXBlaaT3/PYCXTXZ0/uKvRDJovec8gkIzF/YOxmITmy947zRSUosVk3WgJGqCUirUDzY2ButkMV5sPhqtaJ0tRP6JLsWa0+YNaL6DKH1blS9+zf4sCAA==","clotho":"data:image/webp;base64,UklGRkYDAABXRUJQVlA4TDoDAAAvWcAdEP/AKJIkRct83P8zeaKZGYQwjSRZ1anHju1zL3EKjeFDAEoj2WqegufIoTzKpgQkLsPMfxCA0ofBSv4nEKg1eCVZvBAH4mopoZ+AIWRAC4RACC6D0xBghma/3Y2GYS+XqMZX2Pq1/d9fAaAJucxRqUphoG5re5VIglhJgRFQu1Wq5nT/15nAmlbk1xyeJ6L/E9D818ig1uLKmu6ZHo3AyFQdiYD26D7RZE9kZFocBBiJ9CSDeyUyMgEjg3pEJ2Aksj8UNFlMnKV6ZHACzkKhwQbdB5oMFpGRs1N1ZnBaPDsSKTQZ3AsaKQYvTszAxJqLgwXofuhJagQmLj6YGTwyckQnzl6ECCS1Zw9opAeWHsDFsxODcPaiwlIPRILvTXuWNDL4YOai1i7qWRiMdC71BN/dyUgPFN/OjEzVyFQdmRjpvNnZEzn5/pInNbJmqkbuQgFHRm7e7Yyc1OT705M9kdqRInKvQjGSvFv0nEy+O9Ck9mikmIDIXb2iGpmAI9qZ7FENNk+5ZaBpMXJkMHLzyg+u/OCKRgaPRNJisHnarVKN1drBI5ErcPMvb96FyJHBGtWgvi/tgbSyZRA6b16BuwA3O1sGoaj3QPBdgfacVKh1QrDz5rWqncGWzlrPSYVg88u3DFRPak+y82ZnMth5q3YGk503O5NwUoPaPOWWgYudX/7mH3Qmg101mOzk99/8sjMsNk+7bZ3JrHbVZFaDN4NZTXbVrCY790NeTGpW7/4keFezmtS8uBcg+WV2Jql5ZTCvTCpkv0w2T71lLfrlzLdJqN3Vn9Rmkt/Cl8mWfdByUFP125kH2RkNZkEfzHybqge1ZT+UkKozD0ABZqy2HBb3QIsrwWqqHkzVQ3WNwr4oVT+qLrbVPRH8dI0qgBagLaC6Jhl8d6CfZjUZLMp2pYsxJLOaDDZP+yzhJUA1ooe/NamFhsXmqYtyi0rNHmzRD2oAWU1qkQ02L7l1LQeLUhUgq5vXvtJnqmkBVgGsJl/IrSqz60pXZoPNC/+q+FKfKVto8adUWw5mk1sWXkqTuXqw5YM/1WyLJoPNS29bPTnYAlkNK/dOCaAKUPDiWwYFG71l//gN","cory":"data:image/webp;base64,UklGRjgDAABXRUJQVlA4TCsDAAAvWcAdEF/BKAAAM6fZ/CnEXusfxLbdg5EkSUpmcfebO/z/R643d2Bi27aS990FpzEVOvMvdE8klzX/AQDYYRLwPwrTaIMRyA9rUgc4KhOgv4dUZ2M0h38YMRNBpGZSiIFl8chvLeNuzC9PjWhQeieQd5tAaakgiZ4EpRtWHwx38p0G5b9+ZtYcq/47gWfgU57PdF6QYFcDnUQAjM3JIMu27bZtGl2pEtNOiBR1JW7znyDWA5RC4y9rnRPRf0Zu2ziSL566zvY3nP33o1RRK0nAihc3vggJaB95DNayMRuP6k8SEwJOMhUXq1iRnd9945tHE5NinfEH0+HSo999NVdhzuA73/xqzmC7GDlVxR0/gaN3XDFy4RS5599z6RX18wNzPzkX4NI2seLSehVfjDmi0zNaxIWX1mvYuGIEDkKiSVxoImcH9uyAMWgH7IlLExc2BhIrBrJB98Qh2AMxy8DaxFRZ8e8YmZmTM7Jav7gnO3TFyMDBmSP/mofMemJAAnTg6XMiD7knj5H47MDMBFw4df7lrIFnrj24Q699JjvjM3pOa+iA3tzlwXjA2A+a++jtgJbQAQuWwILcIL5FfqEjkBuWqTraQekgMRKf0I0D+uLaEUgsKU0b6NUlka2JVXBrE67KP+ytZbJebQEdC8o7Y+sTqdAjZYIntEwGHe0AIDKQWJG7jNsMBIJaQm88x6qlWZv3p3S9Ghs6df6NeebgnmyCBvboM6dcC7ix457eG3t1wTO19zfseSZXYsx1T8eNLaBD5x7Nmc3bMPBM3EafgYG8D9l5dG5eRhtQvWduRzRxqByLrmPuPb0tYUnMGiYHFV+YoFqmJW3gxvh8xi9gPEL1HVIopyNmy3DjR6d25iNa1hf7oosAxMktoDS3lkYXFUV3a3StQTNA+XaBBXF/yNjbDmCr9kHXZvOb0mv7oK16xscHrt0GZbxRT6F6ay3bGW0A9MHg/kC3xmzQDkBLeiN9RSUKbaGj7KtVoacMtInTprwqH4MpdNWG6q5V1Eztu94yLo1/I3UDGrN0XNomruiA+rceIGa5ol3E3N0JxUwK7eFv5J4A/wsJAA==","dig":"data:image/webp;base64,UklGRogDAABXRUJQVlA4THsDAAAvWcAdEB/BJgCANLhrAQrQmnJczF1rMIokSdEsMzxXB5zPc3cng5nYBgBYJnZtrX21r9qYNP8BAMhNGBAPtA8WMX4KUuyU5T7IHPYWEoEkpKJGAIAdc/6vKARgKCMkqRwhQgJqKVV0bk3frlsG9/Pbjss0HNqw+lvXMqyGYVWn3cw/pW8YqFvbdjWNUHg1icUP5hMKI9UkPf+j5HOzGha/ZnPfEf2fgOqf4IOvRXHPBIkAVkFFAImg2sCtWweQCBJdb7dZ2m9HAIMKib5TgAC2puvdDAjshw9zseuDQYWK4Lb6r7kNQW9CB2edALVzMAN9F9yWfaLrB6fyLP1H3k4UE3b2r+ZPajCqGb053ZhAdVB7M/CT3ypMZEZ1KO4NCHRUBzPTvMrAxEwwFKG60e9jAyDQxGhmAjI/mchMJIJBqG542zIJLUFmAjKJTEKDPQIBdM5mJiwC6GAAB/dJ60IvzOpUVF0IFlqrm94yWEjM6jPBRPAXqomFAPZHFBOw8EzwjELwzEICgkSwL4JOXQWtv61dmFjQ37YGJQj2QzC4sgdYmIBZUICFABK9AME+CAY1A323ap2YXZhY0InWIBU798RoKWiFzELiydYnYSGz6lTQPaGDn0mM5qImMhBkejWxHwY/NziamYswqoMU90XmhdHOlcLgCxYho6M6qImg+qO3D0YTwSoDg6M6+EIu9gbQsB8SmRcygysFyAyO6mAiiq26HyAYzLyQKa35tNa26uyeaAgGNZMIXp2LC/q3+mppFqBhP7QGMKjQuhRnKbbqkYYFnd0TC60arBag9VTUBVjVts4u7It1bXBioS2CRTixWop7o+GCHmmLS3GlR2ovNOwLbS2drT2x0iMWT9SeLbXW7gmtvQBnaxtWZag9ewFqf7gdP/xK661o7ZV333y3+eTZN9+9UtsW98SRVqg9eOHK2TcvnIU3z1658GjtkVbYD6BH9GAqXoELV87ChYMJhdojWv3xWxboSh98NHHlXdALBx99JhHU6r37IYCDDz6qCb3yLlx4c/VMcK8C7Im6+KCuDgZXEsEFrb0DgoN7A2ofrD88mAjgXr0DgoMP1uod1Q1u2R36UDxYe1+sig2qd8XqJrcM7j5Ubag+2XDiSYCGLVo/eTvQcAJBPwcNJ34BN6YobNEvQBuqLzfF6oZLJ7YImmK1yVv2j98A","donkey":"data:image/webp;base64,UklGRrQCAABXRUJQVlA4TKcCAAAvWcAdEP+gqJEkZXeP+QTg88Sd/6AQtpEkNRr0QASYhECExM0LA2nbRjIsPHjwx/jRfugfoHD+A+D+/9wHhy8ftHDgBBdOaPmUNjjwO/bFz9DwRTM4ARYHsHxavFD64q3GutZ58giDJEmSFEmqhtnaZh6eqf9/szIiCiYzTwtuEf135LaNJMkXTWqW1DboNzR/iGVFfYGtoM5AbfnNVrCitnjJkdxLVuuKldzJU14lteRMjgpHSb3wi1qyZGWS5J21pBryzQp7R9+BN55Zq258Yw2gr2HlgyfViiX9WJCWdzwPasWSFbB1eZVkvwieeZBK9WGJHcPlqD1Skk99cGHHXWeTnPkZhavLi/a0WFtoxQeJL5MzNUHS95IXkxawLzrgmR0XEl7y5qe+MrJPvUg6cAE+gBJpBzPOturohWOYAzssHWc+KIcWeJX07iJJQ0MAS3rjqP4FETvgAXzgvQxa3sMMDAW5qTcse3rBDoH0zCNI3gy/7aZXjf+oBNALIB0lbdSGWescpFEJ2DH37hkiSUn2bEyukk5qwpRCb4ypSWPF0guwkbU8mepHjalJ0jiRYq7KnTlq8wAJKyVzVCKageTX2nbiu4lL5bMnYUtyubm8BoH4c15KZUmHfRa6yY9FZ+Mm30+4LyaJF9mbXy521YfMyECseK4qF2jZE/UeWTRk6/Zzfj+OaimB8U9E/tnipqh32AiOIxLtVA/Jc2WaSx2uFAZa7JP/UDcb+dtre2tUItYatWzlBWCrhJEgV0kb+b2SoFGZdFhgG8TO8uRi5Wpi/zH9PhWLie+gw465blxOYWAra1vZzqZIPkzdDzvmd2b8/P2sG9WB6BTBtNthrQq4zLNXyWpBB0wXAKgPHUvmmXcdkKK7OUd39UCa61TYWsb8DRwBAA==","euric":"data:image/webp;base64,UklGRtIEAABXRUJQVlA4TMUEAAAvWcAdEA/CNpIkNfNitli28k9HATCzxWm4rW1biQ7uEklEA8T0H9EFubvrjMNIsk1rn22//LNhCNa3jTP/ARCnSlU22C9PejXS4XFty+9tfdLBLv1p+t+nvGiCyzAlqvL1iA/e5Ho3gXKljOjK0DjS7QKGAICBAECAJQAgwEIAIO+qyZKQAIABDAQAAkTAANYPCBgCQAArOIlCx6vw0jjge4ZXFdi+q5cy3bxWlZNzZsltpfgHrGIw9h/Tbciz2pUr5Mtm8K1t29W2tm0hESh4UWuoOAZLVVmJVIssVeW4WKpWFtL5HxY/+LqQK1t18TwR/Z+A6D/A3unz9d07x5iOL/3uPxlFcc/Nd3XjCIrNfEVuZm5255qNsSNHM3N7bLxiTebBUQQtMtdcMXJiW9rKVTTzb44bM0O5LbB1MPcZyH1SZmzuwejkn7XM3NhMzX2FZrG5meMGzcyNbWlmnJt58CWj5iWqubGZubH5Qf3F6NkLh74Xwt5xk1y4d+dLLtSdFwo7916YMFYSmLB365+cs/PBnfzJ1r0TEmBs/CQBCrjwJTu3Prj1wa0PW3fChQWQwE8GdvSHBfCeYsJv9j64de+/0O2De38zoeA9Bfzw6Gh4pOA9HbD3wW3wYS90QfHIiEh4pOA9FEz4zYVbd8HthTCh4D1Q8JgwEjS1F0y4cOdDcHchFPRKPToSNOGRgvegayb8tXvCGn0PFDyS6GhICGkBunENGAQ0tQA0ACNACxJgTcJPinbqPXAX3EBqEfxJwjoBCo6OAFhzZ8LRNLTxHr1zIxrSowl3awoGlFqwUVu0IHXjPQqmFsGE1kYLUkeB3pMQSG2BbrxH0yKoIe5JHQUJoaMKpGoB6MZUQDXhGAwkjARQPWqoDT+ENHw0U1OFUXDFmqRT46Pa9UjH0cxXQGzSXnPFvzm44s57dM3RJFaPKugjmqhmvgJidX3PnVdEQ33Oztm7U/dC0o7NzM2CeWasZmpu7E73njMKfrETtCMVYvNgDJCZB2N/7YRRAOf8Yi9MPSakagEk/CShAI1txf5iD+dEwz4PTvWodj3SI3zejob+fDWdU89Aj50/MTz1DNBGo6Grq2EsGZqdc6eeXfoXCU6DtC/VVnm9hIhlM7hyAFXZaIRDUQjp1DO4VGHqvKzms5vpGZcSnFq26iZCT2tRyrvqKYsPjcsvg2mH5rOpZ5eCTi1vFjfV28W7auoZcOnUg+XitqkjXDGopc7LfrPF/PW7xdvZE/y8qiOWOhSDZTUvD04v1TMC+o43s3dMgwdb//jg59omGmqomjvrd7O4cbb4e3Xzul+tH4Zjz3l10GmwVBb6dvb2uuQQfIFel421RjQOrJr34LqcLSpcUD5NHUw7VM4PvjBYarWoXMC1M8uDL/jDU1BQ0IN/vOBgVaKzBTfXtRWLqtSD2ri0Mxpqj2VH2Z5V76Bx9m4xO6GwwYOWNmr99fNqtqD6svr8tS7Vxo6IU/PLyptZxS3NJ8vqCfXQoNWzbvQLt376onXTudQIZfj9alffmvA3etQnBF3WNq5uW67sG51o4GPXqulZdyCnAvauberG21Ywom444bpPHWxqbZYdy/qUOlvw1S91FG7kuQxp/Qw9UXm2n7P/gAkA","farmer":"data:image/webp;base64,UklGRlIDAABXRUJQVlA4TEYDAAAvWcAdEE/BKADAQrP53Zkp2D+NnqzBOpJkJffcFQ2BT0Ig/2zchXUkyUqeu+BuyZAHIRMJxZfb/AcAIPVpaH9CY9wTjzyJCLCdY57RD0RKhCPEyMz/e2C6yDfCy8fdQiKujNqAUCmbExedEZ8OOWgAuiB0b1LMKQmBqZsgxQj6oTdBNfWyRUg53SJodOjP7MNs4yMDddu2hqYVlLSxWJH2EkTwNpAA6vs/Ih+JBuRfx1grov8TEP2jtmsv30Y6Xqnbp7P3Gm3dOjoGe+dg62jviCoXa+vWOaHjrOoJ2DonekfgERiBV3QLjZyuHNk2pW3Xe+Lgs08chGcPnuhtLd0qBa29B5994j9q4YlnD/Z2FGyTJ1ImP9Q3K2rhzR/qSEfKE9uka3tH7vwOvFmh34E7R3pbl+WndCxtRAv+J7G0tjQRClpH1qBjfc7OldZqhYJq6dzZRb12fkTHSOsyVHMPtj7SWVBbUVpbCrUFoYO5Z3Uh3Ue1jnQsQTNy39W2G18npbV/KPiDls69q7kZZxfhiB/SMdK6jNz3YOsjmlJQUQahIKXjkZDmrk/H7WnGNQUppXWwFAquyTi7Hq2P6FJ0kttaUFGaXqgVBa25k9ztAPls44MVtaVaoFpb0ZhfmPH16cBkOqAZjQ9W1Gpprb7QmAFnB7LZAf3aGgdCZ3vhhd8+WFqh2pgHM3rPhgYav65vakpB4wugk4GMFxq1VBvzYEao8QXQgpSvChInpaCaEpoONIay4EBvSqkW6CRRvyrdUVpRADsGMvILG/MLYWBHAVSU7kjU6FPXLeXe3YUDefD9yolO5u9NuYlf6wQ70uC9eoleks9O7tU0uCP69Ft78JZgx50poJOM0PUwuTMFdEd0k2uWuDeZjRmAjGtgAGKS2b2JW0AT9yb2xpzV3uFCPasxvYl7E/duAdC9mtibuDdx7/nKIdiriXs1MbrZNQNnf6J7E7MPHIAYg9FN38rRJYRDEMqdGASIj3+NFvtpLCfxJxPNgFwdCAHE9K7WcUmQqL1HY0IxWTAGetcgZo20D56IOQoRcfBEH1yLacRxhf4aXexszBaJcTa6MqYNbhWDcA3EbB2IPjQGogWvGcRAtNJr9q9R","farmers-son":"data:image/webp;base64,UklGRroCAABXRUJQVlA4TK0CAAAvWcAdEP/ANgCAJHQ3bGyg53k3o7G1bzCOJFvJ++7/4yShSXMnL+fkUEwDAEiDu8uk8f9lRNJc5j8AALVaw0NTyYvy36kO2EE4vcnP0xoTt/eXF8co/kQh8koUPN2gZHee3XooY9yMXgN7tW3DMiyEbGY4HLJpgO1/YfVKQmCQLm17ljiwBb8oCItuycbY8z9Ogu5UJ/86c98R/Z+A6j/L8w+Wz8zC95MwUzYzC25CTmGmbNy8sXAjpyUzs5CDSVDIwUzJwOoGTAKsFkrmwoIPgg/ChXKZXFjx4AomyyU4qQszN75d0BszC5MaLJMLozOTcOPbTxKf6I2ZSRi9UCYwObMAn0QT+skCzExeKBVVGN1no/vsKExq6fy1JZjQlr+WDVxYBRMQBQUIrqB66ffVABc6RxPRIGgURjsvNEB5NAzZu53BxMwoJIKddwfgTENZNAycAQ1GO8ODndHgXbIN5dBw3lzpaGfK6mjwESiJga2oBke77GgwqlsDZQFnBhJRgOCYDQJEYeDMQFn0DpuJKIAGowAKw2ZvWeiJBh1I3AWIAtyFXm04oSWRuJu72jvQ0vlb7VQYgKu5u4lSCEbvJlbaO6CJIPQOwNVV4m40WA4JHV2dgN6Wzt8q9J6A1WgwUQo7g9GE5nqH7F2yvbloQoM7y0CjGlz1bm2rroJR3VkKR9zM6SNmr+42j5QDdMLOhhOrZ6Fh55FOKAVoOahHWmoa4OrpQW2AmpYjB7Wl+qffHSjoLw42T56yLQqvxZuBFoUjLQr9D56AloNQ/fPvDFpyR3IDK7KqNS1QveR7O7IC1QE4kVOt+fLD6kXfGbTAlzWQqzEL8GWp6Ff2D3W2os7+wWzpfFg97GZNidS4WT1Z8ytbKmbhGagpHah+tAaqF35nUAPVm35n/2cEAA==","gerry":"data:image/webp;base64,UklGRh4DAABXRUJQVlA4TBIDAAAvWcAdEP+goJGk5nt/wL8QtCpsJCl53B36b4aeHKKobSPJexfC8ke0cPY1mv8AwP2cJsigHC74B1d4K247I1DAWIBBBGZ4bok6FAtTGCNdh6HkCKVogCFEfWbCGAPX74+BlmzbUuPIeg16gIWNe2VTOf9x8kDwhOvTsXdE/yfg0z9Ljhv/j+QHExlQ/fBX9cNRTTu3VT+HDJSHRz/85av6DugvPxwdVstqTwL+VgqjOmz8wi9f1Xf+U+HVX06s9auZnhaGBx978adr/cY2Bq5OfOFWHYXX6pb7y2JcnYBETys3j7irzwMJyCSg9st34EWAn9YyaWNP6Vqqj05suB/RlaMSazpURz988b1aA50d6Fc7M893r7yxQ+rRFnQxrI5OfCcDencU4BsTWyCtRFvIrMHENxopRw3UbtWB2YlMUSdmoaiZidmBCW6jmumhdMbUQqKRm5VEX1zYwtVUXdydqrNv6FT9wyJlUr3zZPoMJKKtAfRkJmbv6htfzeirf4DZm5m+Wmwr01dbKLbVk7G6yEzMvpqrOnsTaqUabaNncbWNshpTW+NqZiAz+4PXKsxmejJlNdpWZq8Xd7KltJpZTOTqLCjc7EmxCj4LLG7uETXhemsZSHRmbs7Ci6AwexO6ze10riXOSfuNmZu/ean+9GamPJhopbjfXT3kelRxEWVjcTEvvy5HH4sW9dod1ak9iVqp1r6uHmArj+YH02qswqK7Fo/RRfEZro1Ei9o1erWo0e5srsst4aBiQrVTS9MXrp5ZPChR1E4tjV+Nnlo46vPG4mcHwJF9+606AOEJxn367UM1HrRMG4tKm1HhvDws4YPs7sagUQ3GswnLmsYjwuql6qGgyqoqwN8qEQW44M5pVQWXF1SD0VOw+kRpdxcAhuqJuKJPohcgCOChVNsKnpdeSBuVdbUSDXH1eazWrJ6B1eBCw+b4YFCbCdEdwvNd0GBCLySi4I5Bfbq49/MkrF4Ih4IPtqHBaLAhaCqxiAeGarRiMyHFYLQxGsGV+l6PggZPLhwDlydUVj8dfGb/Jgo=","gunter":"data:image/webp;base64,UklGRs4DAABXRUJQVlA4TMIDAAAvdcAdEE/BOAAAI+dsewe9238Q97Rbg4kAgIzsLc8ueob/B0+gam4PtgEAJKHT7t79/xyvcKLBINtItTmaAzibZ3rCAADw4lom6AtWkrQiKEVSLaY+P4j+v0CUG4DHpjd93rmy67DAXy5UXRrHZpZZ1ZP3i0S7U0kkqAIhqDcDXhJPI2YoXTWp50N9jP9Nhn2W5xuE0OZ/WRLgeL1vcizNQFGSbLdtJQgklRNp2KRylvz/f3jr3AsQRVy+/GYi+u9akqQoqn4pVGTYE/yEg38Ypw2Zxtymjz6wEHZRhs1t+sxCdpP+udUBnQJaB/QB3U3651YH5kyhMacOzEjCeFx7VYiOxxydMX0aVGeMJVdcZLlE9YqxbIZqw3QpCejC1jHtzIRjSZxTQzKmSp+MM8K1+blwvJBrxxkiGbUgyrZc0ceZ4xxqjVYPoCEfYdur+y7JGWOIZEyb8Uc45WJgYIwhakNphG3ID0EJOGXbIabOdjJ83/PsCafoT0v89NlTTtDhe5uS1Yh87XqcpcTGZxO+q18hqrGWjSWO1SWQr4FrxpyFyXzhzW/fLHU9Ic3KaKXjuvHZE/K+mur11hVJWDinTkDCB2BGbmDIEmg9YWO8fxrFjfGuG09oPVZjlZDLjAcg/grXhyUrdOGcNS9AbivujHvQJH5yz7Nf6D2fJCPuTVNfMglZM2dh64ol9eHYNQnngCYh7/roB/E39YTUl9IlkO5A/P0u9Y01xxkkSEJ9yEUPbV1ybC75q5CPEBv5EHFWL+R2rMbac5sq218MTTHHauwav8u5/OAXP8gtfi/zvlquPD9XIwCaATl3TeeM+MsVRaPl1XSuObcZkAOgZgAMk9ZFSBLeQ5KxCGkdZgfANNkNif+YkCRkxhzQGUOtnkA/nUlIBsTfHoh1LOns54C6AtB/CKL9DomyYsm5/eemyS5JazoEJLMLSeKduqK1bPUGSiSxVV9Zh7yiukK1ZHUHcmbE3cGTEV2YPw3Nrf5ARhZ98hWNq6lYSbT9wbmHxpl1WZbEV+DQc/cPrYdq5zokrnUP1dZ9RGf83Oaicd3fuX/o1JJowUKmzC7ajfH9TOKsEM2rubEB9gXnLlmTS9ki5+4Tlqx4YR2ibci5hLywP2iIfJBLvv7VaFCqpeY05HbnB2sSdDaFaP6cJr8pQI1pAOg/1rd/01z693V1Z8WdEP5fenJkF3LktNmtDrokmUN25XpkNC13qzqFAPSLah3YFdFhl8Gwqg6oPTD0sr6q6sNuPFXctqK60ze3bauZHP/MDg==","gypsy-baron":"data:image/webp;base64,UklGRoQDAABXRUJQVlA4THcDAAAvWcAdECfBJpJkVY+ZX/jqS/n+XfyMUmawwTiSbVPP+A7AWCn/dP7SNotpAABpcNckmcSxHEnmAZvMfwAAxJyXiqU+6ViAZ/nw9CEYdOgMtBZFrHQT/2p87WuHF124HCvMEP5SMYpRbA441/oPI0DE+BnQ1Go/HQq1GXlQyaKpEup1pmQl5so8KxrYGWjbtl23bVSBIFPLokRKqKMLA4n1//8kYKUjlvjWMdaK6P8ErP7/MD68jCLQENxhNVaXTaRBdYdC0aAQWTY7jsAOsNowoksm0rADfqlHaiNHtCGyXFR3wC91JNhwpNClozvgCNRGls5Ig9WRYgS0YWS5wAhM3PxJUI/85ObECKy+/fOa2Dpy8w5YBdCRrRNL5F39YGIr3NR7VXViK3zwri4J1aR2TnwQGQnevKPBkcgHE51JfVeXgSazmtTOAkaCN4MQKTqTmtXku0tgMKvJnlbd+sG/NkzcmWjQD7a2ak8yq4OvT5PZZKue7YxM3IGboAATkc6zrZrMJgdfX1Zbz15s3Rg5EtkxcWdiR+RIRFsvnm3N6hKYyV7USEMBwR3wjwDBSNEQuajZmSWQqxc10rADgvFB3QENkYuaq6+vITlXL7bGL0eO1ZH4pV6cq8mG1xdMFnC284pObB+Ezit6dq4mg8tAk7m68YremYAPJuCOXtFcTQZfX4P2gCazM7rxit65OaF3Nl7R7Iwmgz2gDa+tBxS0IavJzk83TlX9tDOZ1YZgjwK8vr0Hgnsbklm92PnpxpsbP+28mNUk7A0e2LsUoOiZKXTjFQW9WMz0FAeWgx7oqUHyrHZe0bOanKn1HNi7DECh0ORM9o3Oa1XfyM4k9xagsAzqDQc0W8DGK/pGoXsP1OqvbTAbfAS+6vy086sDjwSzg68tmZ0BHdx7IJmNdL6xEToj2eSBvYPZGdDkawMfbO3Zm9WgfqpXgprVvT1rhwdXf+Qzg9Y3QIM9kE0Wm2qRzAIE13bq2tUf+8zebat9NZn9m8ipCj/MJgtYV99dBg1BLfYmtfXHg61J3VsEtWEZDD4yWPz1m8XgI4PLQAvtSepgMLKqRnQwqT2hOrgUkjoY1CL4CES0COpgUpcBaHo4GFk9HCm+Hlz90c+s1GIwAqvfXNs5WAzyLZ8ZrO2qa38HtFPX8m2f31r+U1W+8TMDVZ70M/vfUQA=","horadric":"data:image/webp;base64,UklGRrgCAABXRUJQVlA4TKwCAAAvWcAdEB/BNpKtNj/Aew8hsWpR8SrlhXKFIIlkKyu/fPIHIASRiEckJBG+ZBrJVqSRD3cfkhCQ5B8FcjNY5JPzHwTHqv+ATeSAASsoAqIa5LljP6MXoH7boWLqI2X6G6une1+MYQzPyIMvjJxnay1sohRhxFmU6LofAy3btuO2ERmLgaDOIgW6I81izPmPkhBTK9bCVzXnRPR/Aqp/vrxsLKULp9+E8rmgOm5UvVA2F1RHJt+zk3BSL5TOyLs6ZU++C2VzQT/USX3PTuopCyWjI+/qF/AL/XBES+fDyVn9BZj9sJy2TpYOaG7K5k5CyYxcGJnUOTupcGGkbHonT36osx/qycnekoHB3pMXQCdPAmjvYPXtHxlo7xdHR2bh6Be9g9VDfFw7dGRWJ2cnZxUGd5RKBIKDvbOTI7MwOds7GIxAeUQSi8GOwZHZV3phdmSwI7iYiJSH5q4Ojhv1ak5LI5LYkhics4OwJREpC7O5xReH7IuLW7Q0EgrB1tUnL1lYtQYTi1Ae63vwl59oYsu6NG4kbjR0wNXFxCcJvdqqDTcSN0oikrgBkYZga8dVTai2arAhcgMSkZKAG2dX9xNubDh7I1Eai3A2qK0ajOyIaKsG9WxisRwiCbOr9i4sQmsH6GrJJiIlAZFcB0R2RDpAV5FEaaw10hDssq07uqwGGyKLKVsOZiM1DcGO1pxqsKFmtS4FiHeP/rQGGoK6Q7WhBn56NN6t/uhHpm/0wtGQrYEmWwNmj77RC0dLAfQNDWq7OahtNqhHQas//pGBak27sSOoZFu15qhW3/KRrZ+syXWsWleqNU9W3/qx7a2BDgjWaKsC7C2ZZ2Bvna2os/oMlA7sfbLK6t5nQMvlh0932ejdH5bLIatb9JAtHa1+U8sGVPkbVfn2j+w/JwI=","inquisitor":"data:image/webp;base64,UklGRr4DAABXRUJQVlA4TLIDAAAvWcAdEL/BOJJsJR93dyf/YIiBo98c3ns/DaaRJKsaufIzU/4R/Dx+CsxfrmQb2baS+3F39xLItHI6oATCn0H4yZyZ/2BA2AQlgRPYICB0TjoOQGEH8MCoAVwowLuYlg7YOI6CkiVgem2cfJinSNiFQo4kesaxDf6v0BXSdMGC0/MCFWxg4gQ3BXOiViMMHGGgsYOfTQKsACCX49gVYNjNnMNCZDWOncEzMgDw+sCDjT1NDNRtbVsTZxDCCDCSIrVxd5fzP7V3PS9tSfr++uS6IvrvyI0kRYq8xEzD5jL9oPfP2tSMQ6CU1OiUeQikIcpHzRRYqN9QnQI1XaYr05YbaJxVNpIZCNE4q2Ts8Oo5SfxGlHhwzhs7lIt73zjn2iXmDcm4o1Ts8OyDR74ah27QNAbs8+CzO5SJT6Nc8qq+hRx6ZDI/7TZt2pFJfOQSeAw5VI9J5pFJKBF7pN7u80gcgkeO2SeZe3SftqQxNeeYfJtH9FPY48jGtIwS8WnjHvtA6uAjusORukfjp12nbfnuLSOOvERH3LLE6DrtbrDPoRqnXAJHfiEZZWJKzcJ04CXHxIMkpAMX1kwpD1O+hUxsPPLQH+6hacjGibHTlNJQk/Nh4z5wFNL4YU5NWZjylfjpY8aHExsP1UsaJ344Y2GCr0wpCTX5J+kZJ8y4oPELekHskX8SrCkHNYbMnRJl4lXIxGgwN3arKQn55/8ET8w4DYEn4rnYrBzU5K8oXwHV/HrEC1D9CuSvLDUlQeOzNJclZry2WhIaz9QL5uo3cpl44MSFSshcveBMbSwBYEga4qex/4wDn9AZscdP05hNSI8S0GctpFEvgKuQONuQC6BRY7/KFeKq6bNaBoau1SaN7yGR2EE3qcL1Hrhaqn5OxWqoVsrAvOuuVKmBG+oM1dTIPrsmjP3agSo153eBHFjl70oDs67ViF2roNshuY3oE7vp2JoW4E+obIMpURIMeedFSKfcRtfcNfVgSMJoU9qg+iP6/AJWJ/nvowOHwK4vjnhnhO46BAbmv6XG94W/H6izrLtl3BJGDNkV4j5brpu369EelV0CakaA6iBkyDvxvCHr6gio6VESxsaxdXODFyN5o7HlYUl31xyi+bolfSwPUwaGsZAN4zqNPWInKA1jNb7XxFfBHI1d0jm167RzKr/1t4G8wRIx/hfQZdqUeA6WX7clRokYuzAZORvmsnBs12lT8n+IEg7cUPN/iKBHt2l7KF+ar83Huk13li5f21H+BREA","krezvold":"data:image/webp;base64,UklGRm4DAABXRUJQVlA4TGEDAAAvWcAdEGfBtpEkRXPMHnqXf2zn0vOnwUSSJEW1cMwMjuz9/zsnVx0pFGokSUrOcIv5/wMhdJj/AKDN9eOiG4Jk4AJoLO6Cx1lURMQf4QbYCK5hHIij1NY6UgttBxccDD61NAbu7ymWKIxLMTo8RVk8sv7V+e5vcoXr071lF/boyQeWRARXaDsyUrEU01zdNAbq1rZNTSvFb0ixGQRrHJLOxSnnf4J8EHfA/Ntr3XdE/yfg4v8QvxAJg184jyKLIwPzEZirSxy8paSXnDeXWLylByW95Jz56sLIGNCAfnUeAsdE5iJwz6J4i8V7AjMRPyIyBzeG2BHplaEjcuM8/CMwBuYiBn3mH5FSoOOZGwPTC+iLHYFSZC467glR9bvPRb1RA/d0nCs7un8hdvz0ZuRPIdCxY3LM1T0dO1585lVQUIAdHffMwTNzFOI9OwILdcczO1QjO+4JTCsWIscEepGpwT07AhG9RSOw457I1MJAJFAKlAIwnQboETpeVXgRXlUIxQaYVOCDIjCNBjgA2d6OhfrXV/+6UKGXPQANMI1kIPIhcSoNvzjwDmgAFoNPLgaBmNM7cOCHDZ9fgx54L/60JkIoQSkGYs1Pe3Dghw2f34EhyOqWn+rv7/2f6pac9H3wAJwfyZy2/BwJKZ8rw5bzdqSpkA+jP7tvdjQM/TC5paXGrKY+tNTk9MOhho5vfnbQ0GvIbovtB25JuaHX0PH5/bEDGiALbfGuCBa3xYYsQAf8cb7+ejp7OiBbUzq211KT7IA98/bH09jz4ht7YNzdSAZrsnvgjRf3fG6VPX2jo3LoTn3UBx/v1KHKjjde7FXO15WncG1X3FPaUho7Zk9XvHbOKk9juDJb0w6WGKxJufJ65DmhWa2B9sikufIcyVbWWEwy0lwVQbPnQrZUma2LyerIlCkmr6pS9tSSpexRlvKJgfaylSuyLTUtsKWlJmVogZoWXXFVZXuVFyf5HzluvapODCzCiqXJli3QFmtKYF66Xl1QFTnZ08hp6WoCwys2Lk2ae1vaYo3q0o29qY7wGHUWdKmmPJjMpqW6cXb6M6JLdb26GFyvdFOcCz5kPQtwMXoFa1asK2epOCVdDV4cqdfFaa2BubouVh4Deu5cyYdWKhMuVc4RqDLTV87X/0ADAA==","lighthouse-keeper":"data:image/webp;base64,UklGRnIFAABXRUJQVlA4TGYFAAAvWcAdEKfjKJJtV5m5/392OUlABv4VYIFlzuEdG3Aj2XYV9b1osMiAwoIEyD8T6Wmt2b2uIklSrKqjx8xg5flXcCpevD/Gnv8ANpNNQ4QEU93w7ZNvBBbdHv5qFfifuvIfNf+gVACl8G6tSJCw6t/NByOH/kJg2Z5YDo8gyADj1jfvIioB/RtPDn5e/y+t4nf5+fWvrpufFEafWgr1qhzzjMRudjLKgqFxd45QASHIAEIgVNOLUmj9IKIVKCAIBFLYjg4kQVq1lgQIkqRZY0SCBAQCJei1n4AooEBFABFRWZAM9M+eytJ+3UI0oCKAEFoBgSAA5T++pzBY27btbRNJeJKgFR1SIKGKFjvEY5rlwTC90DYJJUPvNcYOZff/f9FrJ0g6+LTluiL6PwHR/zQ5nZ9kqnJ0ephQKdOz6iHmgrNOVsj0xqiMyQPOqUc8xJxw2FknK2Jyc6iG6cChkWed8psmnuSAufwhjnjYOXXW6dLF1RU32EfoEKoMnXWyyihXbINJcjrnIeCIBznEnN8wcYMWMDkVyh92Tp01F1eZZWpx3guEdNa54GwQWsTfJOfVBi2mnOSAzo46bYNvlInrxrZYYZXbTDmt5vYxbex5G3yT/OOPP68Se+P6LZa97yo6ybRXadHgvFoB15a8ySpwx2mnvH4tdwEoEfNevdY6e2t5ydssu8qS911WW1xl3tiozDluLd3kvnDHFRRy15w3jso9769/xjaAv1jyNxpA7F/MGxuVfaRlYZStUekn5o3dagO4K0CszhtVYUBzD8xttSoSWly/eo9Vlnzgsne8zVVaJJQtAc62rl9d5W+WXGVZuG8ISpQm1NXYFqsseZVVrrLCfVvE1tWEtCTHR/qbFW543+sueccWWx1CKbJHDxMW1Rw0gJ9oAC1yTTXhOZ0SXNyUHxmmw9oWLnv0UhetB7fGjeBWcxBbDzZ9zjM6Betukm7GE7OCefnVax6dM9QILrvkCjkInTNgFazwTzYGbQuVfum9fIWakBv0e4xxOvgbAz6bS3hG7qNpgdKNfYFR1vhkmTL7Pnr5wYTxmmOvHtcc4wu/+9kBa7wwtM5zPto2pRxjQ3TAb/T4Ajw19NHn9ChU2rXXz+x/sJ9Q0zHUvmnwC8+pB3Pa8ZOddlqQ9PhmbGFAaMALR1nnEh8s0Ikr2ctXPMq6PRLqhupqgiPnMp+oZVgb4Ts3p2/H5zzDdkpBGPR4//oRD7/0c/lTQOgUMMoTn7NO/2P1rPPEp35wbb0gaXblXY9Bf62bJSwG68FTJJzCYDOYcIm+uXYnLcDxgrXt22P9Y9sipHR93wMzR9C6p4CmAHWbQ3Mdq6pj2x4fcxShBx8dZF1HqHsqGIK6wy7yA33X/wUFGfCeQaYXKybNur1Bdvn9gP5oOkrdUdp+9IMd+2uXfjj21bqX3/eyK+96rHWLRhHMvEI3l5KQ03oQDDaDkNJxncxOO59+taxr5mWzAZqSbKsQUkLa/5KTsdoOF4MJzeAOa0JunbaZ7Y6mRF//xJVMhW6vnx5PgFpRoiKeSCFnlh5foOaOoW99w7/doW53hzXPkNJR2wJEBU3JgrDAeEGiAqfBP35ZYFGtmTsa3O4Ox2iqZ/iNNBgVO/DrHwWJir7AryyQUHfRunqSUNO62rRuwhl+FqLiL/hLQaIyLgAzJNQ9CRhsGtKEGc4AUTmLEZV19679zJAAOTDYNAFm2M9eotLuqjiYAZINzgD7gV2UaGfVwQyw22joHmfYHywVI0UjVsxuo5F3AXvZRS2qhKhqcFd+j0QbrPl9sFRje3ahsCEq4fugYxtijNyWMjkk2sSK2GK0qaqUzqiaVfnPhA==","merchant":"data:image/webp;base64,UklGRgQEAABXRUJQVlA4TPgDAAAvWcAdEK/BOJJsJch3R64U+edBHJzc3SEPtpFtK3kfvbhbBfTfBCGRRswvAXdxHcm2aa1r23/OP40biW09zH9YBFEehL8AKiTX/YIGvPILgMalH6JxbuNPiaTD+gEuEJdHRBD4siwJIBDgAQAFR0GFOCUTLmV5uTHhPPTdDGPZTPhnHF0Y6qxs8v3wZy2CQkyaBRmfLIDgGkQCKgGdACHtNqy3JEWuqy4VXSo3N86DfyVdBxioW9s2J60SxlaIlOLnxiay0TjGscSe/8F9nxNgfu3hviP6PwHZv5vfJrvNN0dv/CaccesdoN1lZOH8jYWj8a2pM7SLjNTC+TsLb70DzoEzusfI4Mj5u8+Jpp7RRUYeAlNTIRndqgDnnJHt6D6bGtRUUGuDesY5U4N6xq3RHV3jQp0a1cng3KnBQ6K7ZLaD++2Hh8AR03fChYf8cOqtd/yV7a9sR6cGL5KXHHHsJXDEIRcGp2Y7vc9qpx4SPPYIveTCIw4JwtTabpKzZMiA6QfCkCU53WRi7ZArhsAV11wxBK4YohO7ygBYMuSJZ4bJJ54ZsmQAdJG+mjNg4pBHfws3wqO/hYkDcvpql1DdJHMm1g6BK26EIVA7MWeT7KvdQDdWSdWJS268ovbGWrhmycSNWiW17y5d85Ybd+mA4AunQEWq9sY2eU1tquIUeCF4wNd3gNae+MIpUNF34pIBdRKWTOxbcQq8cGJt8ICvrrD2nmDfilNAr5g4oBUUJl7R9xSo0OA9tYVfmwYbKu45cWNF1FCbk8qpbYgqNp54T1U2BAu3pdyqcosaqrIhqJH2ndsAebIBfth3YxTUhoqGbSm3rnQbDmgo1XuiFyr6Lqidqw21MFdrF/SteCG6p7Si4YDPq5Rtq6D8PGitypX31EYbo2Ctzm3QWg1GG6Pae1ZWZWv26Vp+2E92b2UEDanCueGdcwtTDfdEui9+sgtaEWkptEYLgsfWbzw2CFFrBayS0LotsB2lmir9vJX6t2tXamvfwuCx9TuPDRb2bV2pa/92pX518VqN5gb1+J1BnRut1dWrX9vaB9eu1GjGgvCBMCNaqWsfXPuVgZaufXDta3N18U7V19Y+uLaiNfv0fQZjq1JbdWzfwhnzD4TCvmNbtQLGZlu5z0B/uWRsXx1ZqDPeAoU6sq+OXfLLsdnW7jMwWdjzOyO1eOdILexZOE5mW73P4p4DvicHjN5ZOEN17B+yndx3Q1IzYMEMWDBjwQwY+4ee3SSOFkAhyRkLxrZ2kz8MkmMXSZ0RqbZqz2xH9xlo++o4OcRk79WcLpLjG7M36oBWha4yQBVy3gI9I+0mvbxN9szenaOQ7fA+g1yBbC/vs39IBg==","miller":"data:image/webp;base64,UklGRowDAABXRUJQVlA4TIADAAAvWcAdEIfBKAAAM2fPRoH1L7EgfNkIwjaSJDVjiSxmZsWnJJUOM7GNbFvJ+bi7hfRfDSW4a/iJmP8AICrz9IiE4HFVUDtdPz7Xkkk6jmtWYaSVUS07FaKixGL0jxJcwD2Nh/SPmPuIO9T8BX4YoQ9sM+K5Cf7pDkX4QaVWZFqxD6D2ZxPrjobi1qAYWP3AHK0RaRxe+1Ahn6ruJj+4JIWBurVtVxOHTHRQOu4olkRocZNAIBg9/9PjI2MN4d+sdd8R/Z+A6E+I6ZFzKWVP6zaoe1LmT0qHwS0GO1LmTUqHwuZIaIWUObNHOzbqKzDQjtY98yVFOzbqK28qDLSjNWW+bGn4ioYtc6Y1pK+Aow2tc6ZDawbHQmvHfGnY0xEiGOrY0zBXehr2NNSAQYCGPQ39+2npF+0CnNajDRk1D/7ybzbCLx+syWh4dHruQ7tTA824969gjcF7Mx6NTn66YjWl582fNmzc8dM3e1JidQreHWMiNOHGjI6GjVoHVRs6Mm5MiJ0TBzXhRk1p3bOxpkGhRve0ptyoCQd1InanpiWVkDDWAA++++AOGEsoyko4+N0Kj9k5xk6PKYvvV/mCxoa0o6ZhJ9R0tIZiK1/QKRielpYMoCQho6NVYROEVoWMhMIXBiUHJ6c8DX1BYxNSBlu64JZBSkJs5Qs6BzSnBKrgIKNjS6uCKnRkhIYlkHPwfOlaHQw19saEDOjYBjsyIEFj15ajCgfPWeXa0MGEGxVisyM14UaFg6G1lectp6QyB9aOaeyKnJ6cFXpjQuyNB9fBypK15wtUSyoVxm6JrcxpyNHYhFtgUFKpcFCj/33KHu05HDm4JWFFpeaorkiAWxIOR/Y8et7erYGNDVeGYktejiyL2FsS4MqGjTVw/nqaYE9IYys1pBp7ow769yZ47uDKQQ0M4MacwbFwY8KgBgYafctp62mCodgVhccU5YrYUBPsmQN39ChorF5yTU45XuRcc0msXtmjvN9x/kDv6NGcDy65Hn1W//v3evSSD3Ku7LlDo287ZWBw6ZM5H1wy+Cc4uOSDnCeXXgWjbz1l4R8ufbKkMueDEORUlsWTS38Yney0fbK0sEQrdUVhpRYlLP1kvsBSLRkspRBcqp/MG7hgGYwweMFncO5odLSjC+bIAkej31xwEZwrF8EFvwML5s6C6EsXQHTCUwYLIJroKfvjKA==","miss-chain":"data:image/webp;base64,UklGRhYDAABXRUJQVlA4TAoDAAAvN4AXED/BOAAAI2cjPxuiV/svY1uDMKptW8n7rri7RCALiUlADIYuQ4aRJJua5/dthPTzj8RGzX8AQB7XA+kZ5Qn2ATjCOazO9f2ISOxi9G/WBRt4GPd/Op8Hqz6VPtHc44FiE4O5sJNXPr31wLcA/IiqnAm8LMklWU64PzbeZhi9D/pv9O5Q86hYBxJyBtq2bbttG4JUJVh0USii0KYIJP7/b8SFCnhTHteK6P8ErP4vD5/8J1AtqKJloXoPRbkcLahmS6paS4Lp0oIKKKMFJbUKwWVNl1JQUUu0KMHZgjQFC2qr2ZKKEphAcFEWC6o4WTKBklo9mSotmJTU6gRLTtYWlBQEl+PCFOroSa09WRtMVUWBwunTJbUaTBPo6I2CipP1bIlqum5c1WBBCdVES4IpqpiMBnU0fBKgNkUnK4L6h43vXIWNf3gnWHvyLoqfqjgZvEZv6AdGQ3Gy9i78qYIKHZ2M/s3gZDBYW5Ke3OBky+hVfUd1cMskmJsWvRAs0NYto9foIDQGS/RCblp+qcECPbNlHBwH4UywRH+rSxkXoRfglxCiZ7bRM0Yv/BYgNx2dl2jr6JvnT+pg4yXak5ILna06egPePKOgH8Bgo/ZcSMWWM62d2noDrsIDf/HABwrQeAH0zJY0jF5tze28cY1ueWCL0Q96chuvDqbjBmzpbI2NvjkYa+zZ8gGkJ7eznb2hNtOe3LTsHNXJkdbOC6CtXX8BehqPTAZ1Zzp0sldbO9toT2OuToZoKs7MHdibR/fmszB3Jh1TXXtkr34F1u48R9MAe+f0yIG9CmoOR9bO6eqL95Ohuv7kkQNHDhzxkzs1Ix3r2Y26ViEX1upGnUzTs1GfVMh9RTOe1I2aok30kWczcl+jmvHsk5toSiBj8kgG5L7SzOZmwJMTWH3jPT2SAbkvr42d2tjZ2Am5GfDkj7ksyMh9sVE7e0AbobNRX8nNWH3zTLu8vS+2jW1nH41BZ6O+sjc1oNrZz6o2AnTu1dUP3s/UaE8XbdxHVwu8n7ifZOH38z8g","ms-charm":"data:image/webp;base64,UklGRkgDAABXRUJQVlA4TDwDAAAvWcAdED/BMJIkJftuuGZA7ATn7pAG20iSGi16wcIEmxzIPxISwFWvn4kkSZFKluQGidz/q30ScuTI+Q8AZR01oSwWiidER+KHDhRR1MOHpxBFaXEZ4ncBTJEpuAL7D+PlBf2jyDKIeDjgoQA+OHQgNPyBqnt6JrwDwxGOhmrpe46yyEDdtrW4jWTJggySQyx1yu0MON1S7Pd/RuGarNK/WuuciP5PwOaviN13riXVnlzc06nLxH5JtCdfBVX2nUu1XwjtySrFRI/q3s7FYgkS2R6LiR7Vo9nEMv3LEnT2QBZAwatHoXPNHIWsgkU4umY00ZN49WhPvnoUXoVE5zLtF0Bfnb2qR189+mrnsvU3p9mjPa/q0ddiohOyPcu1v6nWrPboq0ezs8Q/QGu/XzC4KdWeXARItB6AFzsT6yWbgK7YqgOP6EBnT3atvJrtfOSdrU8ceELfeaQz++oaqWjNvtp5KL4ISrHz1WxrxbqoCGhPtnNgNvDBwGxAsz2tgYp1MXqhM9t658ABeOIADGhrtvPC6JqoCFzQ1h6tvXPg/+KA1rb26OiFQMWiVLf1wJlPJ1t7dOedQ1F3tvbo5KdnHlgTZyZHvznaFnfeFXe2xdFvjk7CeoCAXjij0QHYfSdAdPLMBQ1sfvslqwic0UD0pTiwE16K0cDkmUDFeqgIKEDD7ADogB6AWUMAJqFiPeinkxBIRA+8+T3RRKBi8j90LVQEdFRncMpRHXgRopoNzEZ1MlBxO/m0JHoNApB4tvaAPpsIQMU1XQe1X0xqqQEC8GztsxQbSpP6Re2fT7+AxEmNzkIxUQvfE81q4guo/dNBNHFSYVYbmNRsNDupUDtLZBWidfXng3h1a0NFbTQxO2WI1lY0bI1Xa3UNwNaduvXehgqojcVagIZ7t+7UrZvffslA9d7ZvPrOpqi6VWvXRfTeBtDZPABNUQE0ujbubQAFCFcnARrgXgBdG9EZhOJkSSk2xeg6CUyCjl5TUFgnGg1MAozqJMDopIJCtHZzk0sGmgjA5PfppEKidnOzSwbR5zQ5FmcKozqZiK4V0MRJvaYnNVGrmxtfMrCYOBWhLm4WccnKfieLu2R/BwU=","rosa":"data:image/webp;base64,UklGRkQDAABXRUJQVlA4TDcDAAAvWcAdECfBNgCAJHSDufueR3OA3Z1vsI0kqdGitQiAgAgfkxAwz4SXrCPJNnWu77MR28v6/d0Inm1WzX8AgOZRu72akWsxeQCaXXkAilWZ6bKN0L8/vlYGmix0SXHB+wbhWLaLbCm04Jip0Kb8Uo6rtsjCGXta/f4qyf/1eUrDAt2r+6W8Z+Iay1rKQF3bNilxZCMMLXYSzVS2UmkEzv8kqyALdfFrlueJ6P8EHP4VMa7cS6q9Q7Y3qvtHe4fFO6q90X2jvYPaewduwqD2RvfNsPLmnWGxPI+CaO+a+8OVvdGiUJY7F3/FxQdleRREH/fBHNzsvckjNwjRLd1/BaXoHdSLOqjRQb2og9q7X+4M6kXNfbrooD4oz6UYN3sTvRNtjcKQ7b25ZzRmWxs0ZntLUxcn2lrTQE1DnWq0IE1aL/7l9kBzN6OtNRq9mYseNv2rWstwR2++8O6rR199F25GH+ydY7ZGwWxpGspyNaqtSWtla9Ia1at7JFDZcDR6tfWovnpUW69Gj9ZUBrZTZz5RloBOHrM1n66tx2zr1ZpjdrIysLXrTzRsKTBZOZvUtJ642mavQmtNMls5GdhOQ0kCHTr7Qt1AK1Cf+ARcPVEDrQAvzE52BP6kswvA0jW7pmEbZiu1XXnKurJSp+xemNVJrdTWukn1hDbUgFbqpM7qpoClOruVwJMPVs5OBmYra45qQ2vNUYXK2cDkbOUHnwQ20yQ1JRhRfRLozpOzlfoCnHgBVGcnOwJPPqgjm6A0U3YkGXFl5bQSkhGzmziXZ1YnExmBZFbXdCQ6q9s4q2UZ0VmFwFkdgWklQAcERmZ1EvZAdx4XkxE7GIFJgA4YyeU7/pxzt6ZLtBAQyHXngOqYnTw7SbYj6cgFDn9sySAsvgvnDgMdOq7sCLzL4uGPLhnoCdDvBODc6bjYEYDvvHsC9PDHlwxUvy+Gn/y+qHrYZMmiT5Jvvzh5ovvkG/DFnCsB9k9KNqd75ttiokmqZPcI6JN1aZJ/Ej1stnSfSSD56pdF+MxeAf3IB+Ez3/iiflX/5iMfhOhh0yX74R2ifsi+LUYVfrhfvgMaf/LAD5WNlwxUKXTJ/rkeAA==","shepherd":"data:image/webp;base64,UklGRsgCAABXRUJQVlA4TLwCAAAvWcAdEP/AKAAAM2erfzpsL9uqocZt28jIlKnwmC/153mK0SlT70FpJEnRypMrCYH843hDQJ7kZ+X8BwBUPy3RNHso4a6kroYF3eJigkQMpdyT5hGRHZiQmLL4ADj87RlteQQHBE7Ag4aCx11QZGgM6aCzXQyyZNtuncgNzmQcJMMznv800ZXI96+r9o7oPyS3kRxJiovKzUT1+n3C7P+IvAySJapHD8b5tpQfenBHPFuIHV78zfwiC2mmveSMZoUWju5CurWQo4XcCPcYJjbJj6OHkL4BJEfIYZAX+206IyvmVB5wkL4DVOZkxYYoS7XSn4u2ISt2tObXtqUF8EB81Q1zdmRFYUd8+r29qIUNOwo5UbjxYtwClSvnHPxHs4s3FrJiT5tqa9fGeZ2zY09OFC62wY4N7eycK6FJP7hYyAZtbGnS1tZu0Dh3cUtDc6GwZc5QuoxtzpZCHmgz2DKSq5Dexs2yoNDuAf3T1g27kA2xx6hXIQcK+t55mCgQbdwofkfMAo1foeN32qN9j1GzLKhE0e47S5eLdOnXolVy4M4CjFpvmROZE7dFKcCdWfDA0ri0ZySFke0pQOwHlRxY8IC++Uw8Chcf0D3x7DNv3oU0yYKlCzS2fgDib35xvt1V42/dvf11Khq7QgPC/bpoo8nJ2uXJkznQ/3Z658h0ZI0n4R7IBNBKPzVa63e/2kSj/Wa+U3rOVEZ37NvAmVdnnLxn4snK3wdql4Pw6PvSB9F7YKKfOtn07wMHN+hE5Z4KnHzsEk0n4pS2bjkABxuPRps4h0xEOxOpzMgEODnRbzvzGgLwKETi2XsmMqHfFp54iE60Neg5Gb+vZEFFdWX/n46RwGjLk20uD9rarRp/e/5AUI3PvtIsDwq3trnP3LS9Pow+X/IBPvd1kBn93OdEISOgALMv5BfwH1wA","snake":"data:image/webp;base64,UklGRuYCAABXRUJQVlA4TNkCAAAvWcAdEP/AOJJsJd9OLmgADvln5bCcNA0mkiQpmuWVK4/Jn+f/2/sGMyPrSJKV7HPDPR7yD4AY3J2P+Q8C0OdFSZn7djz8NNW2xfMAaBXxUtO8hUDCP7nqzYhr3vKkpFSGsVKrpBFs0JiGGY4bBvjlZBkWW3m7xY0UIKSGQas8zSDLtu22bUgQkG0KcIlJh1La/McJ0JXGX9Y6J6L/EzD89zC/sY90A9bmRc32j26sLsDGiwurG9n+WV2AnzyzNLV3dGMBfvLcfHFjYSPbPxvPuwuw0UsL1bL7y/5ZrV6rG/2yAXr14gKszdbV7Ab0CFzd0F+u6tK8uLpxFXT40keWreDiwiooXGxlewU0sqoXr65evfjL1UQ2qL0CkxvPLGwsbBSf2ZgszWCPRGDyNwuwCgrwh8msFjU0+0G1ODMZSfxzY2FDE9DSshvsgUhRs1ViEmAGIpDQs3vZPojATPGBrBZnJiMJiEAiotmz2bNV3QMzkChmz74mMgOtv+rZbOvs9weRGSie1WwRJiMzCYhoUc/+9Wzxr2eDw6c9MogkoPhkcSaSmIwkIpqo6mBRg8OnPrKTkZlEcSYyA4mpCTPFrAazQT3ZD3dEZiAy7yYiiZkq7N4BvaD3wB0RSOxBZAaefKA4cvIOuAf0+xtpwR36ttJ8IFHdN3WkFx6FClqJYlaLQajuebQXgiP3PDZHinNTNavFYGqOPDbvGQl+fzq+svhkeXUwMVPpuKs9UAyvHHlgL5iYgQSM+Mri9wda1GyxggdUE5HU1JGqmC1qcPi0RwZaDM0Rd38Aj4bdqi4Gh099fMVgBEYm9b6pOhKBYLEvQIvBySoBkVYkAZUGi8Hh0x8ZqN44mZqRRCQBkQTojUEdvuSRweStN05qJAFageqNt04OX/bo9EadmmDzRr21b7TildVts6fA3ZEeGXF3eONID8FbYKR3YHjXERi+8JHBCAwHfWT/hwYA","tress":"data:image/webp;base64,UklGRioDAABXRUJQVlA4TB4DAAAvWcAdED/BOAAAI2cj89erdVq9JrGxBtvItpW8edEX3CIN6YUmKJkGCN3dhXUk2aau+Wwj/0RevVDel42a/wAAZEHQCr9FBDxy8jRJe4HshzwL/yCJPUf80cMGQGIeVajlUY4WUEemn+CTaa+0Q+r1uOvCxv46EkWJLKJB6IBWQnxrQeGykf2JX3nN8Wv4Om/KzMlthFcbrQy0bdtu21ZEAjIkpBQ5jMPApBXFRf//jQSVJuHplrUi+j8Bzb/XpgtrKQFPnjgKTyagfhJZffDoCc3qg4m6SWSf/e4L2aPZZ78L2UTNBPQHL7yiAf3BC69ooF5GWt75oGbfGdAHNfvOlpFaCbTAR77ykbb4ka98pAUC9QLtZmAk0G4GaiYBWR158uiTkNUE1EkCdOSOmQUYiwswc8eIJqA+npzI3qEzsBRnQO/QiSdrZGRvdmIGFmYWZhZmYEL3jtQHJEAnRp48MTEzcUJHJvYmoPlrrxkkRvSLiZEnF3Qk8cW9I4nmr75WAxBJaHYBZhZmFkD3JiIDUBMDcAYinXsnRiC7oCMwsbczcgYGoA4GDp55VCOJEXjyxNEJPfHkCCQij+qZgwN1cOax+JnOxJMnjj6Z0KMnnkx0fr5b6ZkaGDi4pRFIm59kMwKPm2cODty+c/ESCLx3IgvvDcRi6Vysh3IJAu+LEDfPF9+6vdmBrYORnb2dXKi9nXBwayC799bpwOpgZOfqV+6Eg6uB7O37ZlYHIDKw0p/bqRAZgKx+swYmVFf9L9wVe1dZnaiBiZmFCYh0/gotdcIELMxM3LbAChaygct2xVW5E7ILM6vAbevMxYnSzpLu7C9eTeRi5+3bhoj2alfsL+6EgBfWBETAYn8xQKBGWgKRUIx4IYRiJNBSCy2lQAQshp+0GIFAqeW2QWDVslLtf3GnrlpWgeaPvGYQig1vjfQX7lztir0Kb20IxeaPvWbbem+ktFM7S70K967+1munEShBXwS49wP18gHQWGyIRf1QrJUPxXvf2lzsZqRGIm42Pxl5U6wVi/AzEKkdaH5pBJq/+JpBBJorfc3+wR4=","vagner":"data:image/webp;base64,UklGRjIDAABXRUJQVlA4TCYDAAAvWcAdEK/BKrZtJWfmOe4OCeifhBD6ac+CIG3bSIGBhTfAD/fj/VgHHxYycRtJUoYV3HsXDuz/v2hgs204pzT/AbCcKxEMkYVEpJCKngpsdByspAJBFSmoFQUQ6EYi91bdN1iz/+Jp0A2+0ARPQ/PzqWRASege1rtkMVEAAqym2dCK5lM1o1NJi055MBEZKlLZ123P7esMsiTbVt2GQSwHxNYzi8Iw/7ndOu+Zz1dgrYj+Q3IbyZEkXTQ+ambWvGHvDwOXHro0Q2x0FlyquXHorMGpE0Bn6oF5oeEcj1BLmBOHzhw69aHQpsiHpTMnhAgCqEJ2xNg4DjbdVkooYS4cOjMu16ELygrHwRKUIicWTJ2g8QlKobNgrHt6ZoPOjLFAm34Xxgsba8Vr5iUj3gTj4D0bFYbGyolyHffEc3xRNw7VnldUbjkwG7R2b3rBYc0tlVdAxzsyIn63Z4Z3/AG144DKzOh4RTzFJ7RyyxUDOmrlPlkx4IoftrnjK3e00QhU9tznNfNy/zktuOJr8BPh+mCMyhU9D8yBfbrOnTBmgV66pcCWb9QWoJG1K7rukwmgWvnReJI7YmllrJ9mwT66osCCEq74aIxaqStK+d2RO2JkwI6HuLVEUG8tAGtrQSaM0akFdsRzaHwBKOVny13MAthHm1n73fLY4Ee/uxa0hAXjz9Fr5jkjPkOsz5bwA7fCd+OOFT/9rrbYZ48smLtAR7ZYB3/6gU98QNfBFqNgJrT4BfxGr1lRgy01XHHNyN/8AlpkQtlLi6436grY8YEdK0C1a9yWBy1+A2Uv1+g7bmo2L+h6TdwGLfIAClzxDog0FVxRADJhZKw+C+Y+FABzF/SJMTIH4BrVAjGm1kKYWorISIU9cqDNNS0K1EKdBucqaIG4rU0e3AbhxnN1QbxJCU6F2jYz4T0KheDwAS+YcEFtG6+d5482R/RZcSM1FUAv6HNEm1h5AG0KnFiCdZAG+5xYoBS5AFCwBLWbhBv7lLLAHpAUDULTjvw4VU+Eh5bkxqmPRfNi6XEwrq8FcYvmxVlw6SO2mBmP2665AaqPX/OK+dtXAA==","woodcutter":"data:image/webp;base64,UklGRt4CAABXRUJQVlA4TNICAAAvWcAdEBfBJgDAJHMf7tCHFiQngMPlloNNAIBJ5pcLehGHBHSlCR3cXRgFAGDmNNvWawHc/7sILGHPfwAAZGmQCEQIQLwKEv7kT0Eeg3yxsAepV9cC+G3OjQlGBDDeeMyWhKxN9EBG4F2g9Kw7Ti0U/NXqYFiTm8CVqsJMoQUIdtb/t5SFeWDVRcsg3bb1qG0cS8FYmaA0noAY+v5vibA7OPrXtc6J6P8EbP67HO4sI90D5yxAsHx0z/lOCJbREVAoI91zzh5v1D3BMtKclhEsjri6p4zyR87uV0umtzaoi7NKNqi1vaXScfDi1XDn1YsHoVRqP714AkYGRgZGToB+WlsqBz892Js40THQcSKhBz89WCZ69WJtxy8SvSOa+EVH7cWrB8sjstDa3hEYGBkYAa29Wh4RmAHV2o6Rgd4RHRjpqD2oMxEohcjMlAVore09+IOf/EB7a2dgykKkFLxxBioPfnnJfnmwEqYbyyAyc8/BL68OjAzolwdvg0iZXL1YZy9eLY9I6wzkyLYe1C6r2joDOSgDbZ2z2riYbK3s7dDK1slFI6utke9uZrJRWyONOgOTWtlbOakAja05nfzuIDKjChFo1BmY1MpJBWjUSGujTs58f7Xx5kXrDGhlm22ykZlJhcjmL31kwd6BkURw0TqvNi5Ac+u139+LaVVzujBLVhuDiZGB3mAJ7Ex88GLlQttsY+uc1UZ9Ma3q9xdM7NRglW1W2xsbtVJf/CCxswQgZDsSiwgsbgVYBHdqIlgCiS67CD6j8U6t1ERHyG7+4kcGiY5EZfAZBQVw9S27WCZKARIQ3Bl8Rt9/45ua6Ehs/vpHtsztzDUuzAJsTcDmH31cwZ0LfQca9c0cwNZXn9j8o48MgvrqVs1tJav6aqk8YTayzW4wG3nNls4Tm5ufVreWiD6tbu7UkC2VkN16D2jpbOW3qvIPPzJQ5UE/sv8zAg==","yorick":"data:image/webp;base64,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"};
+NPC_ICON["koukol"] = "data:image/png;base64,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";
 /* Um único retrato por NPC; iniciais só se a imagem faltar/falhar. */
 function portraitFallback(img){
   var ini = img.getAttribute("data-ini") || "?";
@@ -878,6 +966,11 @@ function npcPortrait(n, size){
     ? '<img src="'+src+'" alt="" loading="lazy" data-ini="'+escAttr(npcInitials(n))+'" onerror="portraitFallback(this)">'
     : '<span class="ini" aria-hidden="true">'+esc(npcInitials(n))+'</span>';
   return '<span class="portrait '+(size||"md")+'" aria-hidden="true">'+inner+'</span>';
+}
+function npcSearchText(n){
+  return n.name + " " + (n.pt||"") + " " + (n.aka||"") + " "
+    + (n.tag ? n.tag.pt + " " + n.tag.en : "") + " "
+    + (n.when ? n.when.pt + " " + n.when.en : "") + " " + n.d.pt + " " + n.d.en;
 }
 function npcChip(n){
   var loc = locById(n.loc);
@@ -913,8 +1006,8 @@ var TECH = [
 var GRAVE = [
  {t:{pt:"Caveiras, sem mistério",en:"Skulls, demystified"},d:{pt:"Brancas = teto de qualidade do túmulo (e 2,5% de eficiência por branca no zumbi). Vermelhas = −1 cada no túmulo; no zumbi, são ignoradas. Vermelha pode ficar negativa e escondida — conta a favor, pedindo menos decoração. Verdes = decomposição: já derrubaram uma branca e não saem.",
    en:"White = grave quality cap (and 2.5% zombie efficiency each). Red = −1 each in a grave; on a zombie they are ignored. Red can go negative and hidden — it counts in your favor, needing less decoration. Green = decay: it already knocked out a white and won't come off."}},
- {t:{pt:"Autópsia e injeções: a ordem importa",en:"Autopsy and injections: order matters"},d:{pt:"Sangue e gordura: cada um converte 1 vermelha em branca, mesmo sem vermelha para converter. Crânio adiciona 1 vermelha — só como combustível para prata/ouro. Não remova carne (−1 branca) nem pele (−1 branca, +1 vermelha). Prata exige ≥1 vermelha presente e ouro ≥2, então às vezes a injeção vem antes da autópsia. Não chute a ordem: use a aba Caveiras. Coração/cérebro/intestino variam por cadáver — sem o perk Cultista, remover é aposta.",
-   en:"Blood and fat: each converts 1 red to white, even with no red to convert. The skull adds 1 red — only as fuel for silver/gold. Don't remove flesh (−1 white) or skin (−1 white, +1 red). Silver needs ≥1 red present and gold ≥2, so sometimes the injection comes before the autopsy. Don't guess the order: use the Skulls tab. Heart/brain/intestine vary per corpse — without the Cultist perk, removing them is a gamble."}},
+ {t:{pt:"Autópsia e injeções: a ordem importa",en:"Autopsy and injections: order matters"},d:{pt:"Sangue e gordura: cada um converte 1 vermelha em branca, mesmo sem vermelha para converter. Crânio adiciona 1 vermelha — só como combustível para prata/ouro. Não remova carne (−1 branca) nem pele (−1 branca, +1 vermelha); osso não muda caveira nenhuma. Prata exige ≥1 vermelha presente e ouro ≥2, então às vezes a injeção vem antes da autópsia. Não chute a ordem: use a aba Caveiras. Coração/cérebro/intestino variam por cadáver — sem o perk Cultista, remover é aposta.",
+   en:"Blood and fat: each converts 1 red to white, even with no red to convert. The skull adds 1 red — only as fuel for silver/gold. Don't remove flesh (−1 white) or skin (−1 white, +1 red); bone changes no skulls. Silver needs ≥1 red present and gold ≥2, so sometimes the injection comes before the autopsy. Don't guess the order: use the Skulls tab. Heart/brain/intestine vary per corpse — without the Cultist perk, removing them is a gamble."}},
  {t:{pt:"Não deixe apodrecer",en:"Don't let it rot"},d:{pt:"Abaixo de ~90% de frescor surge caveira verde. Sem tempo de autopsiar? Palete no necrotério apodrece mais devagar, palete gelado e mesas nível II param a decomposição. Injeção conservante congela o apodrecimento e a restauradora corta o atual pela metade — nenhuma das duas muda caveiras.",
    en:"Below ~90% freshness a green skull appears. No time to autopsy? A morgue pallet slows decay; a fridge pallet and tier II tables stop it. Preservative injection freezes decay and Restore halves the current decay — neither changes skulls."}},
  {t:{pt:"Cadáver ruim? Creme",en:"Bad corpse? Cremate"},d:{pt:"Corpo cheio de vermelhas rende mais cremado: você ganha o certificado sem poluir o cemitério. Cinzas viram urnas para columbários (+12 pedra / +20 mármore).",
@@ -1309,6 +1402,7 @@ var ICON_PATHS = {
   plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
   minus:'<path d="M5 12h14"/>',
   locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/>',
+  tech:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6"/><path d="M18 11a9 9 0 0 1-9 9"/>',
   share:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/>'
 };
 function icon(name, cls){
@@ -1649,8 +1743,9 @@ function renderHome(){
     ["recipes","book",{pt:"Receitas",en:"Recipes"},{pt:"Por estação, com ingredientes",en:"By station, with ingredients"}],
     ["npcs","users",{pt:"NPCs",en:"NPCs"},{pt:"Quem vem em cada dia",en:"Who comes each day"}],
     ["skulls","skull",{pt:"Calculadora de caveiras",en:"Skull calculator"},{pt:"Ordem de autópsia e injeções",en:"Autopsy + injection order"}],
+    ["tech","tech",{pt:"Mapa de tecnologias",en:"Technology map"},{pt:"Todos os ramos, custos e pré-requisitos",en:"All branches, costs and prerequisites"}],
     ["more","church",{pt:"Guia do jogo",en:"Game guide"},{pt:"Progresso, cemitério, igreja, DLCs",en:"Progression, graveyard, church, DLCs"}],
-    ["map","map",{pt:"Mapa do mundo",en:"World map"},{pt:"Onde fica cada lugar e NPC",en:"Where every place and NPC is"},"wide"]
+    ["map","map",{pt:"Mapa do mundo",en:"World map"},{pt:"Onde fica cada lugar e NPC",en:"Where every place and NPC is"}]
   ];
   var h = '';
   if(!isStandalone()){
@@ -1705,9 +1800,9 @@ function renderRecipes(){
 function renderNpcs(){
   var h = sectionTitle("npcsTitle","npcsLead");
   h += '<h2 class="sec">'+esc(L(UI.visitors))+'</h2><div class="grid2">';
-  h += NPCS.filter(function(n){ return matches(n.name+" "+n.pt+" "+L(n.d)+" "+L(n.tag)); }).map(npcCard).join("") + '</div>';
+  h += NPCS.filter(function(n){ return matches(npcSearchText(n)); }).map(npcCard).join("") + '</div>';
   h += '<h2 class="sec">'+esc(L(UI.villagers))+'</h2><div class="grid2">';
-  h += VILLAGERS.filter(function(n){ return matches(n.name+" "+(n.pt||"")+" "+L(n.d)); }).map(npcCard).join("") + '</div>';
+  h += VILLAGERS.filter(function(n){ return matches(npcSearchText(n)); }).map(npcCard).join("") + '</div>';
   return h;
 }
 function npcCard(n){
@@ -1754,7 +1849,7 @@ function bestLocMatch(){
   if(!mapQuery) return list[0];
   var q = norm(mapQuery);
   for(var i=0;i<list.length;i++){
-    var names = npcsAt(list[i].id).map(function(n){ return n.name+" "+(n.pt||""); }).join(" ");
+    var names = npcsAt(list[i].id).map(npcSearchText).join(" ");
     if(norm(list[i].pt+" "+list[i].en+" "+names).indexOf(q) !== -1) return list[i];
   }
   return list[0];
@@ -1763,7 +1858,7 @@ function locMatches(loc){
   if(mapCat==="npc" && !npcsAt(loc.id).length) return false;
   if(mapCat!=="all" && mapCat!=="npc" && loc.cat!==mapCat) return false;
   if(!mapQuery) return true;
-  var names = npcsAt(loc.id).map(function(n){ return n.name+" "+(n.pt||""); }).join(" ");
+  var names = npcsAt(loc.id).map(npcSearchText).join(" ");
   return norm(loc.pt+" "+loc.en+" "+loc.d.pt+" "+loc.d.en+" "+names).indexOf(norm(mapQuery)) !== -1;
 }
 function pinIcon(cat){
@@ -2142,6 +2237,56 @@ function compareBox(label, W, R, best){
     + esc(skullCount(R, "red")) + " · " + esc(skullCount(W, "white")) + "</span><span>"
     + esc(sub) + "</span></div>";
 }
+/* Osso/Carne/Pele: fora do plano otimizado, mas o efeito fica explícito
+   com o impacto no resultado atual (plano completo) deste corpo. */
+function harvestHTML(plan){
+  var pt = lang === "pt", zombie = skullCalc.goal === "zombie";
+  function T(x, y){ return pt ? x : y; }
+  var items = [
+    {item:"Bone", cls:"ok", dR:0, dW:0,
+     tag:T("Pode tirar", "Safe to take"),
+     effect:T("Nenhum efeito nas caveiras", "No effect on skulls"),
+     why:T("Tire para usar como material (por exemplo, moer para Pó branco — veja os usos na ficha) sem piorar o cadáver, seja para enterrar ou para zumbi.",
+           "Take it to use as a material (for example, grind it into White powder — see the uses on its page) without making the corpse any worse, for burial or for a zombie.")},
+    {item:"Flesh", cls:"warn", dR:0, dW:-1,
+     tag:T("Evite neste corpo", "Avoid on this body"),
+     effect:T("−1 caveira branca", "−1 white skull"),
+     why:T("Não tire de corpo que vai enterrar ou virar zumbi bom: é uma branca a menos no resultado. Só vale se você precisar da carne como material/comida, ou se o corpo for para descarte/cremação.",
+           "Don't take it from a body meant for burial or a good zombie: that is one white less in the result. Only worth it if you need the flesh as material/food, or if the body is headed for disposal/cremation.")},
+    {item:"Skin", cls:"bad", dR:1, dW:-1,
+     tag:T("Não tire de corpo bom", "Don't take from a good body"),
+     effect:T("−1 caveira branca e +1 caveira vermelha", "−1 white skull and +1 red skull"),
+     why:T("É a pior das três para a qualidade: perde a branca e ainda ganha uma vermelha. Só tire se precisar da pele como material, ou se o corpo for para descarte/cremação.",
+           "The worst of the three for quality: you lose the white and gain a red on top. Only take it if you need the skin as a material, or if the body is headed for disposal/cremation.")}
+  ];
+  var h = '<h2 class="sec">' + esc(T("E se tirar osso, carne ou pele?", "What if you take bone, flesh or skin?")) + "</h2>"
+    + '<p class="lead">' + esc(T("Os três ficam fora do plano acima. Aqui está o que cada um faz com as caveiras — e como o resultado deste corpo ficaria se você tirasse, sem mudar o plano recomendado.",
+                                 "All three stay out of the plan above. Here is what each one does to the skulls — and how this body's result would look if you took it, without changing the recommended plan.")) + "</p>"
+    + '<div class="harvest">' + items.map(function(it){
+        var W = plan.white + it.dW, R = plan.red + it.dR;
+        var sub = zombie
+          ? T("eficiência do zumbi: ≈ ", "zombie efficiency: ≈ ") + fmtEff(W)
+            + (it.dW ? T(" (era ≈ ", " (was ≈ ") + fmtEff(plan.white) + ")" : T(" (sem mudança)", " (unchanged)"))
+          : T("nota máxima do túmulo: ", "max grave rating: ") + graveMax(W, R)
+            + ((it.dW || it.dR) ? T(" (era ", " (was ") + graveMax(plan.white, plan.red) + ")" : T(" (sem mudança)", " (unchanged)"));
+        var impact = (!it.dW && !it.dR)
+          ? T("Neste corpo: continua ", "On this body: stays at ")
+          : T("Se tirar deste corpo: cai para ", "If you take it from this body: drops to ");
+        return '<article class="harvest-card ' + it.cls + '">'
+          + '<div class="harvest-head">' + itemIcon(it.item, "md")
+          + "<div><h3>" + esc(itemName(it.item)) + '</h3><p class="orig">' + esc(itemAlt(it.item)) + "</p></div>"
+          + '<button type="button" class="ficha-btn" data-item="' + escAttr(it.item) + '">'
+          + esc(T("ficha", "page")) + "</button></div>"
+          + '<span class="verdict-tag ' + it.cls + '">' + esc(it.tag) + "</span>"
+          + '<p class="effect">' + esc(it.effect) + "</p>"
+          + "<p>" + esc(it.why) + "</p>"
+          + '<p class="impact">' + esc(impact)
+          + '<span class="w">' + esc(skullCount(W, "white")) + '</span> · <span class="r">'
+          + esc(skullCount(R, "red")) + "</span>"
+          + '<span class="sub">' + esc(sub) + "</span></p></article>";
+      }).join("") + "</div>";
+  return h;
+}
 function skullResultHTML(){
   var pt = lang === "pt", zombie = skullCalc.goal === "zombie";
   function T(x, y){ return pt ? x : y; }
@@ -2173,6 +2318,7 @@ function skullResultHTML(){
     + compareBox(T("Só autópsia, sem injeções", "Autopsy only, no injections"), autopsyOnly.white, autopsyOnly.red, false)
     + compareBox(T("Plano completo", "Full plan"), plan.white, plan.red, true)
     + "</div>";
+  h += harvestHTML(plan);
   h += '<h2 class="sec">' + esc(T("Ordem certa, passo a passo", "The right order, step by step")) + "</h2>"
     + '<p class="lead">' + esc(T("Faça nesta ordem. Prata e ouro só aplicam se houver vermelhas suficientes naquele momento — a ordem já respeita isso. Mova o corpo entre a mesa de autópsia e a de embalsamamento quando o passo pedir.",
         "Follow this order. Silver and gold only apply if enough reds are present at that moment — the order already respects that. Move the body between the autopsy and embalming tables as each step requires.")) + "</p>";
@@ -2224,8 +2370,6 @@ function skullResultHTML(){
     + esc(T("os valores deles variam de cadáver para cadáver e não entram na conta garantida. Sem o perk Cultista, remover é aposta — o plano padrão não manda remover. Com o perk, abra o modo avançado acima e informe os valores que ele mostra.",
             "their values vary from corpse to corpse and aren't part of the guaranteed math. Without the Cultist perk, removing them is a gamble — the default plan doesn't. With the perk, open the advanced mode above and enter the values it shows.")) + "</p></div>";
   h += '<div class="card"><h3>' + esc(T("Lembretes rápidos", "Quick reminders")) + "</h3><ul>"
-    + "<li>" + esc(T("Não remova Carne (−1 branca) nem Pele (−1 branca, +1 vermelha). Osso não altera caveiras — tire só se precisar do item.",
-                     "Don't remove Flesh (−1 white) or Skin (−1 white, +1 red). Bone doesn't change skulls — take it only if you need the item.")) + "</li>"
     + "<li>" + esc(T("Cada tipo de injeção só entra uma vez por corpo; tipos diferentes acumulam. Conservante (para a decomposição) e Restauradora (corta a decomposição atual pela metade) não mudam caveiras — use pela frescura, fora desta conta.",
                      "Each injection type goes in only once per body; different types stack. Preservative (halts decay) and Restore (halves current decay) don't change skulls — use them for freshness, outside this math.")) + "</li>"
     + "<li>" + esc(T("Caveira verde é decomposição: ela já derrubou uma branca e não sai. Informe as brancas/vermelhas que o corpo mostra agora; se ele está apodrecendo, decida rápido ou congele com conservante/palete gelado.",
@@ -2403,6 +2547,535 @@ function bindSkulls(){
   bindSkullResult();
 }
 
+/* ===== Mapa de tecnologias: 8 ramos da wiki oficial (Technologies) =====
+   [nome EN, nome PT, "grupo PT|grupo EN", [pré-requisitos EN],
+    custo [vermelhos, verdes, azuis] (+4º = pontos de alma) ou null,
+    "nota PT|nota EN" ou "", [o que destrava, em EN]]
+   Nomes PT são tradução consistente; o EN fica pequeno como referência. */
+var techQuery = "";
+var techBranch = "all";
+var techSel = null;
+var TECH_BRANCHES = [
+{id:"anatomy", pt:"Anatomia e Alquimia", en:"Anatomy and Alchemy", icon:"flask",
+ d:{pt:"Autópsia e órgãos de um lado; alquimia (depois de falar com a Clotho no pântano) e zumbis (Gunter) do outro.",
+    en:"Autopsies and organs on one side; alchemy (after talking to Clotho in the swamp) and zombies (Gunter) on the other."},
+ techs:[
+ ["First Slice","Primeiro Corte","Anatomia|Anatomy",[],null,"Desbloqueado no tutorial.|Unlocked through the tutorial.",["Blueprint: Preparation place","Blueprint: Pallet","Extract: Flesh"]],
+ ["Hardspares","Partes duras","Anatomia|Anatomy",["First Slice"],[10,5,0],"",["Extract: Skull","Extract: Bone","Extract: Skin"]],
+ ["Softspares","Partes macias","Anatomia|Anatomy",["First Slice"],[10,10,0],"",["Extract: Blood","Extract: Fat"]],
+ ["Gentle Butcher","Açougueiro gentil","Anatomia|Anatomy",["Hardspares","Softspares"],[0,5,25],"",["Perk: Butcher"]],
+ ["Important parts","Partes importantes","Anatomia|Anatomy",["Softspares"],[0,30,0],"",["Extract: Brain","Extract: Heart","Extract: Intestine"]],
+ ["Anatomy II","Anatomia II","Anatomia|Anatomy",["Important parts"],[50,0,30],"",["Blueprint: Preparation place II","Blueprint: Double pallet"]],
+ ["Surgery","Cirurgia","Anatomia|Anatomy",["Anatomy II"],[50,150,50],"",["Perk: Surgeon"]],
+ ["Dark Bodies","Corpos sombrios","Anatomia|Anatomy",["Anatomy II"],null,"Complete a missão do Inquisidor.|Complete the Inquisitor's quest.",["Extract: Dark brain","Extract: Dark heart","Extract: Dark intestine"]],
+ ["Cultist","Cultista","Anatomia|Anatomy",["Dark Bodies"],[0,0,300],"",["Perk: Cultist"]],
+ ["Embalming","Embalsamamento","Anatomia|Anatomy",["First Slice","Embalming Liquids"],[0,50,10],"",["Blueprint: Embalming table","Blueprint: Mortuary rack","Recipe: Prayer for repose"]],
+ ["Embalming II","Embalsamamento II","Anatomia|Anatomy",["Embalming"],[0,10,50],"",["Blueprint: Embalming table II","Blueprint: Fridge pallet"]],
+ ["Second chance","Segunda chance","Anatomia|Anatomy",[],[10,0,10],"Fale com o Gunter e vasculhe o armário quebrado perto dele.|Talk to Gunter and search the broken cabinet nearby.",["Blueprint: Resurrection table"]],
+ ["Zombie logistics","Logística zumbi","Anatomia|Anatomy",["Second chance"],[10,10,0],"",["Blueprint: Porter station"]],
+ ["The Beginning of Alchemy","O começo da alquimia","Alquimia|Alchemy",[],[0,5,0],"Ramo liberado ao aceitar a missão de restaurar a memória da Clotho.|Branch unlocked by accepting the quest to restore Clotho's memory.",["Blueprint: Alchemy mill","Blueprint: Alchemy workbench (tier I)","Blueprint: Hand mixer"]],
+ ["Embalming Liquids","Fluidos de embalsamamento","Alquimia|Alchemy",["The Beginning of Alchemy"],[0,30,10],"",["Blueprint: Church workbench","Recipe: Lye injection","Recipe: Acid injection"]],
+ ["Embalming Liquids II","Fluidos de embalsamamento II","Alquimia|Alchemy",["Embalming Liquids","Advanced Alchemy"],[0,50,20],"",["Recipe: Glue injection","Recipe: Preservative injection","Recipe: Restore injection"]],
+ ["Embalming Liquids III","Fluidos de embalsamamento III","Alquimia|Alchemy",["Embalming Liquids II"],[0,80,30],"",["Recipe: Dark injection","Recipe: Silver injection","Recipe: Gold injection"]],
+ ["Alchemy Storage","Armazenamento de alquimia","Alquimia|Alchemy",["The Beginning of Alchemy"],[10,0,0],"",["Blueprint: Alchemy rack"]],
+ ["Advanced Alchemy","Alquimia avançada","Alquimia|Alchemy",["Alchemy Storage"],[0,20,20],"",["Blueprint: Alchemy workbench (tier II)","Blueprint: Distillation cube"]],
+ ["Distillate","Destilado","Alquimia|Alchemy",["Advanced Alchemy"],[0,30,30],"",["Blueprint: Distillation cube II"]],
+ ["Master of Alchemy","Mestre de alquimia","Alquimia|Alchemy",["Distillate"],[0,100,40],"",["Perk: Scientist"]],
+ ["Zombie alchemy workbench","Bancada de alquimia zumbi","Alquimia|Alchemy",["Distillate"],[15,15,30],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie alchemy decomposer","Blueprint: Zombie alchemy workbench"]]
+ ]},
+{id:"theology", pt:"Teologia", en:"Theology", icon:"church",
+ d:{pt:"Igreja e cemitério: sermões, velas, bancos e lápides/cercas cada vez melhores. Abre ao conhecer o Bispo.",
+    en:"Church and graveyard: sermons, candles, benches and ever better gravestones/fences. Opens when you meet the Bishop."},
+ techs:[
+ ["Faith","Fé","Fé|Faith",[],null,"Desbloqueado ao reabrir a igreja.|Unlocked by reopening the church.",["Create: Prayer for faith","Perk: Preacher"]],
+ ["Light of Faith","Luz da Fé","Fé|Faith",["Faith"],[5,5,5],"",["Blueprint: Candelabra I","Create: Candle (1)","Create: Candle (3)"]],
+ ["Illumination of Faith","Iluminação da Fé","Fé|Faith",["Light of Faith"],[50,0,25],"",["Blueprint: Candelabra II","Create: Candle (4)","Create: Stained glass window"]],
+ ["Shining of Faith","Brilho da Fé","Fé|Faith",["Illumination of Faith","Superpower of Faith"],[250,100,100],"",["Blueprint: Candelabra III"]],
+ ["Comfort of Faith","Conforto da Fé","Fé|Faith",["Faith"],[10,0,5],"",["Blueprint: Church bench"]],
+ ["Power of Faith","Poder da Fé","Fé|Faith",["Comfort of Faith"],[10,0,30],"",["Blueprint: Confessional","Blueprint: Wooden church shrine","Create: Prayer for repentance"]],
+ ["Softness of Faith","Maciez da Fé","Fé|Faith",["Power of Faith"],[25,50,20],"",["Blueprint: Soft church bench"]],
+ ["Superpower of Faith","Superpoder da Fé","Fé|Faith",["Softness of Faith"],[150,0,250],"",["Blueprint: Confessional II","Blueprint: Stone church shrine"]],
+ ["Smell of Faith","Cheiro da Fé","Fé|Faith",["Power of Faith"],[10,30,10],"",["Blueprint: Incense burner","Create: Incense"]],
+ ["Pheromones","Feromônios","Fé|Faith",["Smell of Faith"],[10,100,100],"",["Blueprint: Incense burner II","Create: Incense II"]],
+ ["Business of Faith","Negócios da Fé","Fé|Faith",["Faith"],[10,0,5],"",["Create: Flyer","Create: Prayer for prosperity"]],
+ ["Price of Faith","Preço da Fé","Fé|Faith",["Business of Faith"],[0,0,20],"",["Create: Prayer for donations","Create: Combo prayer","Perk: Cardinal"]],
+ ["Humble Marker","Marcador humilde","Túmulos|Graves",[],null,"Desbloqueado ao conhecer o Bispo.|Unlocked by meeting the Bishop.",["Create: Wooden marker"]],
+ ["Simple Gravestones","Lápides simples","Túmulos|Graves",["Humble Marker"],[10,5,0],"",["Create: Wooden grave fence","Create: Wooden cross","Create: Gravestone"]],
+ ["Cremation","Cremação","Túmulos|Graves",["Simple Gravestones"],[5,20,5],"",["Blueprint: Place for burning corpses","Create: Ceramic funeral urn","Blueprint: Stone columbarium"]],
+ ["Graveyard Enchancement","Melhoria do cemitério","Túmulos|Graves",["Cremation"],[40,0,20],"",["Blueprint: Wooden prayer station","Blueprint: Lawn"]],
+ ["Cremation II","Cremação II","Túmulos|Graves",["Cremation"],[120,80,20],"",["Create: Porcelain funeral urn","Blueprint: Marble columbarium"]],
+ ["Stone Prayer Station","Estação de oração de pedra","Túmulos|Graves",["Cremation II"],[150,0,100],"",["Blueprint: Stone prayer station","Blueprint: Marble flagstones","Blueprint: Lantern"]],
+ ["Stone Gravestones","Lápides de pedra","Túmulos|Graves",["Simple Gravestones"],[30,0,10],"",["Create: Stone grave fence","Create: Stone cross","Create: Gravestone II"]],
+ ["Carved Gravestones","Lápides entalhadas","Túmulos|Graves",["Stone Gravestones"],[100,0,30],"",["Create: Stone grave fence II","Create: Stone cross II","Create: Stone plinth"]],
+ ["Grave monuments","Monumentos de túmulo","Túmulos|Graves",["Carved Gravestones"],[150,0,50],"",["Create: Stone sculpture","Create: Stone sculpture II"]],
+ ["Marble gravestones","Lápides de mármore","Túmulos|Graves",["Grave monuments"],[250,0,100],"",["Create: Marble grave fence","Create: Marble cross"]],
+ ["Carved Marble Gravestones","Lápides de mármore entalhadas","Túmulos|Graves",["Marble gravestones"],[300,50,150],"",["Create: Marble grave fence II","Create: Marble cross II","Create: Marble plinth"]],
+ ["Crypts","Criptas","Túmulos|Graves",["Marble gravestones"],[300,0,150],"",["Create: Marble sculpture","Create: Marble sculpture II"]],
+ ["Advanced gravestones","Lápides avançadas","Túmulos|Graves",[],null,"Comprado do Coveiro (Undertaker) no acampamento de refugiados (DLC Game of Crone) por 5 moedas de prata.|Bought from the Undertaker at the refugee camp (Game of Crone DLC) for 5 silver coins.",["Create: Stone grave fence III","Create: Stone grave fence IV","Create: Gravestone III"]],
+ ["Advanced gravestones II","Lápides avançadas II","Túmulos|Graves",[],null,"Comprado do Coveiro (Undertaker) no acampamento de refugiados (DLC Game of Crone) por 10 moedas de prata.|Bought from the Undertaker at the refugee camp (Game of Crone DLC) for 10 silver coins.",["Create: Stone grave fence V","Create: Marble gravestone III","Create: Marble grave fence III"]],
+ ["Marble Fences","Cercas de mármore","Túmulos|Graves",[],null,"Comprado do Coveiro (Undertaker) no acampamento de refugiados (DLC Game of Crone) por 28 moedas de prata.|Bought from the Undertaker at the refugee camp (Game of Crone DLC) for 28 silver coins.",["Create: Marble grave fence IV","Create: Marble grave fence V"]],
+ ["Stone Statues","Estátuas de pedra","Túmulos|Graves",[],null,"Comprado do Coveiro (Undertaker) no acampamento de refugiados (DLC Game of Crone) por 12 moedas de prata.|Bought from the Undertaker at the refugee camp (Game of Crone DLC) for 12 silver coins.",["Create: Stone sculpture III","Create: Stone sculpture IV"]],
+ ["Marble Statues","Estátuas de mármore","Túmulos|Graves",[],null,"Comprado do Coveiro (Undertaker) no acampamento de refugiados (DLC Game of Crone) por 25 moedas de prata.|Bought from the Undertaker at the refugee camp (Game of Crone DLC) for 25 silver coins.",["Create: Marble sculpture III","Create: Marble sculpture IV"]]
+ ]},
+{id:"writing", pt:"Escrita de Livros", en:"Book Writing", icon:"book",
+ d:{pt:"Conhecimento e ciência: papel, tinta, histórias e livros para sermões melhores e fabricação. Abre ao reabrir a igreja.",
+    en:"Knowledge and science: paper, ink, stories and books for better sermons and crafting. Opens when you reopen the church."},
+ techs:[
+ ["Research","Pesquisa","",[],null,"Fale com o Bispo e reabra a igreja.|Speak with the Bishop and re-open the church.",["Blueprint: Study table","Gathering: Old books","Perk: Curious Mind"]],
+ ["Journalist","Jornalista","",["Research"],[0,10,5],"Fale com a Sra. Charme (Ms. Charm).|Speak with Ms. Charm.",["Perk: Journalist"]],
+ ["Writing","Escrita","",["Research"],[5,0,5],"",["Blueprint: Desk","Create: Notes","Create: Chapter"]],
+ ["Inventing Stories","Inventar histórias","",["Writing"],[0,0,25],"",["Create: Story"]],
+ ["Random text generator","Gerador de texto aleatório","",["Inventing Stories"],[0,15,20],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Random text generator"]],
+ ["Writing Tricks","Truques de escrita","",["Inventing Stories"],[10,0,40],"",["Create: Prayer for imagination","Perk: Writer"]],
+ ["Books","Livros","",["Writing"],[50,0,10],"",["Create: Softcover","Create: Hard cover","Create: Book"]],
+ ["Playwright","Dramaturgo","",["Books"],[0,0,150],"",["Perk: Playwright"]],
+ ["Paper Crafting","Artesanato de papel","",["Research"],[10,0,0],"",["Blueprint: Church workbench","Create: Pigskin paper","Create: Clean paper"]],
+ ["Writing Supplies","Materiais de escrita","",["Paper Crafting"],[10,5,5],"",["Blueprint: Scrollshelf","Create: Ink","Create: Pen and ink"]],
+ ["Writer's Inspiration","Inspiração do escritor","",["Writing Supplies"],[100,0,20],"",["Blueprint: Bookshelf","Blueprint: Desk II"]],
+ ["Paper Production","Produção de papel","",["Writer's Inspiration"],[50,20,0],"",["Blueprint: Paper press","Create: Clean paper","Create: Paper glop"]],
+ ["A Simple Printing Press","Prensa simples","",["Paper Production"],[100,0,10],"",["Blueprint: Printing press","Create: Flyer"]],
+ ["Complex Printing Press","Prensa complexa","",["A Simple Printing Press"],[100,0,50],"",["Blueprint: Printing press II"]]
+ ]},
+{id:"farming", pt:"Fazenda e Natureza", en:"Farming and Nature", icon:"compass",
+ d:{pt:"Plantar, coletar, árvores frutíferas, abelhas, vinho, cerveja e pesca.",
+    en:"Growing crops, gathering, fruit trees, beekeeping, wine, beer and fishing."},
+ techs:[
+ ["Garden Beds","Canteiros","Fazenda|Farming",[],null,"Fale com o Horadric sobre a horta.|Talk to Horadric about the kitchen garden.",["Blueprint: Empty garden bed"]],
+ ["Improvement","Melhoria","Fazenda|Farming",["Garden Beds"],[10,0,0],"",["Blueprint: Trunk","Blueprint: Garden bed with sticks"]],
+ ["Gardening","Jardinagem","Fazenda|Farming",["Improvement"],[0,50,10],"",["Create: Prayer for shoots and roots","Perk: Farmer"]],
+ ["Zombie gardening","Jardinagem zumbi","Fazenda|Farming",["Gardening"],[0,20,5],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie farm"]],
+ ["Decay","Decomposição","Fazenda|Farming",["Garden Beds"],[0,10,0],"",["Blueprint: Compost heap","Create: Peat","Gathering: Maggot"]],
+ ["Simple Fertilizers","Fertilizantes simples","Fazenda|Farming",["Decay"],[0,75,20],"",["Create: Boost fertilizer I","Create: Quality fertilizer I"]],
+ ["Complex Fertilizers","Fertilizantes complexos","Fazenda|Farming",["Simple Fertilizers"],[0,150,35],"",["Create: Boost fertilizer II","Create: Quality fertilizer II"]],
+ ["Brewing","Cervejaria","Fazenda|Farming",["Decay"],[0,100,10],"",["Blueprint: Brewing stand","Create: A mug of beer"]],
+ ["Zombie-brewery","Cervejaria zumbi","Fazenda|Farming",["Brewing"],[0,50,10],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie-brewery"]],
+ ["Digestion","Digestão","Fazenda|Farming",["Brewing"],[0,20,5],"",["Blueprint: Fermentation barrel","Create: Bottle of apple ferment","Create: Bottle of berry ferment"]],
+ ["Strong Alcohol","Álcool forte","Fazenda|Farming",["Digestion","Winemaking"],[0,150,20],"",["Blueprint: Alcohol distiller","Create: Booze"]],
+ ["Blending","Mistura","Fazenda|Farming",["Strong Alcohol"],[0,50,50],"",["Perk: Wine Master"]],
+ ["Gathering","Coleta","Natureza|Nature",[],null,"Volte da vila pela primeira vez.|Return from the village for the first time.",["Gathering: Edible mushroom","Gathering: Berry","Gathering: Apple"]],
+ ["Master Gathering","Coleta mestra","Natureza|Nature",["Gathering"],[0,5,10],"",["Gathering: Red mushroom","Perk: Master Gatherer"]],
+ ["Transplanting","Transplante","Natureza|Nature",["Gathering"],[5,5,0],"",["Blueprint: Place for the berry bush","Blueprint: Place for the apple tree"]],
+ ["Grape Farming","Cultivo de uvas","Natureza|Nature",["Transplanting"],[5,20,10],"",["Blueprint: Vine trellis","Gathering: Grapes","Gathering: Hops"]],
+ ["Zombie vineyard","Vinhedo zumbi","Natureza|Nature",["Grape Farming"],[25,125,25],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie vineyard"]],
+ ["Winemaking","Vinificação","Natureza|Nature",["Grape Farming"],[50,20,30],"",["Blueprint: Vine press","Blueprint: Wine making barrel","Create: Red wine"]],
+ ["Zombie-winery","Vinícola zumbi","Natureza|Nature",["Winemaking"],[100,50,50],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie-winery"]],
+ ["Beekeeping","Apicultura","Natureza|Nature",["Gathering"],[0,15,0],"",["Gathering: Honey","Gathering: Beeswax"]],
+ ["Insects","Insetos","Natureza|Nature",["Beekeeping"],[0,20,5],"",["Gathering: Butterfly","Gathering: Moth","Gathering: Bee"]],
+ ["Bee Domestication","Domesticação de abelhas","Natureza|Nature",["Insects"],[30,50,0],"",["Blueprint: Bee hive"]],
+ ["Beefriend","Amigo das abelhas","Natureza|Nature",["Bee Domestication"],[0,20,50],"",["Perk: Beekeeper"]]
+ ]},
+{id:"smithing", pt:"Ferraria", en:"Smithing", icon:"flask",
+ d:{pt:"Ferro e areia virando peças de metal, ferramentas, armas e vidro. Abre ao perguntar ao ferreiro onde achar minério de ferro.",
+    en:"Iron and sand into metal parts, tools, weapons and glass. Opens by asking the blacksmith where to find iron ore."},
+ techs:[
+ ["Iron","Ferro","",[],null,"Fale com o ferreiro.|Talk to the blacksmith.",["Blueprint: Furnace","Create: Iron ingot","Gathering: Swamp iron"]],
+ ["Primitive Forging","Forja primitiva","",["Iron"],[10,0,0],"",["Blueprint: Wooden anvil","Create: Nails","Create: Simple iron parts"]],
+ ["Tools","Ferramentas","",["Primitive Forging"],[20,0,0],"",["Create: Shovel I","Create: Pickaxe I","Create: Axe I"]],
+ ["Advanced Forging","Forja avançada","",["Primitive Forging"],[40,5,0],"",["Blueprint: Anvil","Create: Complex iron parts","Create: Iron chisel"]],
+ ["Inborn Blacksmith","Ferreiro nato","",["Advanced Forging"],[20,0,30],"",["Perk: Blacksmith"]],
+ ["Weapons","Armas","",["Advanced Forging"],[55,25,0],"",["Create: Sword","Create: Iron armor"]],
+ ["Martial Skills","Habilidades marciais","",["Weapons"],[10,0,75],"",["Create: Prayer for retribution","Create: Prayer for protection","Perk: Big Guy"]],
+ ["Steel","Aço","",["Advanced Forging","Advanced Smelting"],[100,50,10],"",["Blueprint: Anvil II","Create: Steel chisel","Create: Iron hammer"]],
+ ["Steel Weapons","Armas de aço","",["Steel"],[100,20,10],"",["Create: Steel sword","Create: Steel armor"]],
+ ["Skilled Casting","Fundição habilidosa","",["Steel Weapons"],[300,50,50],"",["Create: Steel sword with gem","Create: Damask sword with gem"]],
+ ["Sword Master","Mestre da espada","",["Steel Weapons"],[50,0,100],"",["Perk: Sword Master"]],
+ ["Engineer","Engenheiro","",["Steel"],[50,0,100],"",["Create: Prayer for excellence","Blueprint: Water pump","Perk: Engineer"]],
+ ["Steel Tools","Ferramentas de aço","",["Steel"],[100,0,0],"",["Create: Axe II","Create: Shovel II","Create: Pickaxe II"]],
+ ["Advanced Smelting","Fundição avançada","",["Primitive Forging"],[50,20,10],"",["Blueprint: Furnace II","Create: Steel ingot"]],
+ ["Rules of Burning","Regras da queima","",["Advanced Smelting"],[10,50,30],"",["Blueprint: Lantern network","Blueprint: Place for lantern","Perk: Fireman"]],
+ ["Iron Castings","Fundições de ferro","",["Advanced Smelting"],[200,50,20],"",["Blueprint: Furnace III","Create: Steel parts"]],
+ ["Jeweler","Joalheiro","",["Iron Castings"],[100,50,20],"",["Create: Silver ingot","Create: Gold ingot"]],
+ ["Precious Little Things","Coisinhas preciosas","",["Jeweler"],[150,0,50],"",["Blueprint: Jewelry table","Create: Gold jewelry details","Create: Jewelry"]],
+ ["Glass","Vidro","",["Iron"],[10,10,0],"",["Create: Glass"]],
+ ["Glass-blower","Soprador de vidro","",["Glass"],[30,10,10],"",["Create: Conical flasks"]],
+ ["Glass-blower II","Soprador de vidro II","",["Glass-blower"],[50,10,30],"",["Create: Advanced conical flasks","Create: Lens"]]
+ ]},
+{id:"building", pt:"Construção", en:"Building", icon:"home",
+ d:{pt:"Madeira, pedra e terra virando produtos elaborados: tábuas, vigas, pedra polida, mármore, mineração e cerâmica.",
+    en:"Wood, stone and dirt into elaborate products: planks, beams, polished stone, marble, mining and pottery."},
+ techs:[
+ ["The Concept of Wood","Conceito de Madeira","Madeira|Wood",[],null,"Fale com o Bispo.|Talk to the Bishop.",["Blueprint: Timber stockpile","Gathering: Small tree felling","Gathering: Wooden stick"]],
+ ["Sawing","Serraria","Madeira|Wood",["The Concept of Wood"],[5,2,0],"",["Blueprint: Sawhorse","Create: Flitch","Create: Wood billet"]],
+ ["Firewood","Lenha","Madeira|Wood",["Sawing"],[10,5,0],"",["Blueprint: Chopping spot","Create: Firewood","Create: Wood wedge"]],
+ ["Woodcutter","Lenhador","Madeira|Wood",["Firewood"],[50,0,20],"",["Gathering: Big tree felling","Perk: Axeman"]],
+ ["Zombie woodcutting","Corte de madeira zumbi","Madeira|Wood",["Woodcutter"],[10,10,5],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Create: Start building sawmill"]],
+ ["Woodworking","Marcenaria","Madeira|Wood",["Sawing"],[20,10,0],"",["Blueprint: Carpenter's workbench","Create: Wooden plank","Create: Wood repair kit"]],
+ ["Assembly Stand","Bancada de montagem","Madeira|Wood",["Woodworking"],[200,50,20],"",["Blueprint: Carpenter's workbench II","Create: Jointing"]],
+ ["Fine Woodworking","Marcenaria fina","Madeira|Wood",["Assembly Stand"],[300,50,50],"",["Create: Carved wood"]],
+ ["Circular Saw","Serra circular","Madeira|Wood",["Woodworking"],[200,20,10],"",["Blueprint: Circular saw","Create: Wooden beam"]],
+ ["Tricks of the Trade","Truques do ofício","Madeira|Wood",["Circular Saw","Stone Carving"],[50,0,50],"",["Create: Prayer for excellence","Perk: Carpenter","Perk: Mason"]],
+ ["The Concept of Stone","Conceito de Pedra","Pedra|Stone",[],null,"Fale com o Bispo.|Talk to the Bishop.",["Blueprint: Stone stockpile","Gathering: Stone rock"]],
+ ["Stoneworking","Cantaria","Pedra|Stone",["The Concept of Stone"],[15,5,0],"",["Blueprint: Stone cutter","Create: A piece of stone","Create: Stone repair kit"]],
+ ["Stone Carving","Entalhe em pedra","Pedra|Stone",["Stoneworking"],[150,70,50],"",["Blueprint: Stone cutter II","Create: A polished brick of stone","Create: A carved piece of stone"]],
+ ["Marble Quarrying","Extração de mármore","Pedra|Stone",["Stone Carving"],[200,200,50],"",["Create: A piece of marble","Create: Marble repair kit","Gathering: Big marble rock"]],
+ ["The Art of Stone","Arte da pedra","Pedra|Stone",["Marble Quarrying"],[300,50,50],"",["Create: A polished brick of marble","Create: A carved piece of marble"]],
+ ["Zombie quarrying I","Pedreira zumbi I","Pedra|Stone",["Stone Carving"],[10,10,5],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie stone quarry"]],
+ ["Zombie quarrying II","Pedreira zumbi II","Pedra|Stone",["Zombie quarrying I","Marble Quarrying"],[20,10,0],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie marble quarry"]],
+ ["Mining","Mineração","Pedra|Stone",["The Concept of Stone"],[10,10,0],"",["Blueprint: Iron ore stockpile","Gathering: Coal","Gathering: Iron ore"]],
+ ["Zombie mining","Mineração zumbi","Pedra|Stone",["Mining"],[10,10,5],"Fale com o Gunter e desenterre o zumbi.|Talk to Gunter and dig up the buried zombie.",["Blueprint: Zombie ore mine"]],
+ ["Precious Metals","Metais preciosos","Pedra|Stone",["Mining"],[10,50,10],"",["Gathering: Graphite","Gathering: Gold ore","Gathering: Silver ore"]],
+ ["Related Ore","Minérios relacionados","Pedra|Stone",["Precious Metals"],[10,100,10],"",["Gathering: Pyrite","Gathering: Sulfur","Gathering: Limestone"]],
+ ["Scent of Gold","Faro para ouro","Pedra|Stone",["Related Ore"],[0,50,100],"",["Perk: Miner"]],
+ ["Gems","Gemas","Pedra|Stone",["Related Ore"],[100,200,50],"",["Gathering: Diamond"]],
+ ["Best Friend","Melhor amigo","Pedra|Stone",["Gems"],[0,0,150],"",["Perk: Jeweler"]],
+ ["The Concept of Dirt","Conceito de Terra","Argila|Clay",[],null,"Faça tigelas de argila para o Bispo.|Make clay bowls for the Bishop.",["Gathering: Sand","Gathering: Clay"]],
+ ["Clay","Argila","Argila|Clay",["The Concept of Dirt"],[5,5,0],"",["Blueprint: Potter's wheel","Create: Ceramic bowls","Create: Polishing paste"]],
+ ["Ceramic Firing","Queima de cerâmica","Argila|Clay",["Clay"],[20,10,5],"",["Create: Ceramic jug","Create: Porcelain pitcher"]]
+ ]},
+{id:"cookery", pt:"Culinária", en:"Cookery", icon:"flask",
+ d:{pt:"Receitas escondidas, sem caminho de pesquisa: cada grupo abre por um evento, compra ou entrega — não por pontos de tecnologia.",
+    en:"Hidden recipes with no research path: each group opens through an event, purchase or delivery — not tech points."},
+ techs:[
+ ["Simple and Tasty","Simples e gostoso","",[],null,"Pegue (e use) a Receita simples e gostosa no baú do porão.|Take (and use) the Recipe simple and tasty from the Cellar trunk.",["Baked mushrooms","Baked apple"]],
+ ["Sweet Baking (Pastries)","Doces assados (massas)","",[],null,"Compre da Srta. Chain (Miss Chain) por 2 moedas de prata.|Purchase from Miss Chain for 2 silver coins.",["Pancakes","Croissant","Muffin"]],
+ ["Pies","Tortas","",[],null,"Compre da Srta. Chain (Miss Chain) por 1 moeda de prata.|Purchase from Miss Chain for 1 silver coin.",["Berry pie","Grape pie"]],
+ ["Cake","Bolo","",[],null,"Entregue 5× Mel ao Dig.|Deliver 5× Honey to Dig.",["Cake"]],
+ ["Vegetable Dishes","Pratos de legumes","",[],null,"Pergunte ao fazendeiro sobre plantar.|Ask the farmer about growing crops.",["Carrot cutlet","A bowl of sauerkraut","Beet slices"]],
+ ["Soups","Sopas","",[],null,"Entregue uma Abóbora prateada (2 estrelas) à Clotho.|Deliver a silver-star (2-star) Pumpkin to Clotho.",["Cabbage soup","Pumpkin soup","Vegetable soup"]],
+ ["Tasty and Healthy","Gostoso e saudável","",[],null,"Compre da Srta. Chain (Miss Chain) por 5 moedas de prata e 40 de cobre.|Purchase from Miss Chain for 5 silver and 40 copper coins.",["A bowl of pumpkin soup","Baked pumpkin","A bowl of lentils"]],
+ ["Jelly","Geleia","",[],null,"Desbloqueado no tutorial, ao completar a missão do ferreiro.|Unlocked through the tutorial after completing the blacksmith's quest.",["Green jelly (food)","Red jelly"]],
+ ["Egg Dishes","Pratos com ovo","",[],null,"Interaja com a cesta de ovos frescos.|Interact with the fresh egg basket.",["Omelette","Fried egg"]],
+ ["Meat Fiesta","Festa da carne","",[],null,"Desbloqueado no tutorial, ao fazer o primeiro corte.|Unlocked through the tutorial making your first slice.",["Burger","Sandwich","Baked meat"]],
+ ["Bread","Pão","",[],null,"Volte ao cemitério depois de ir à vila pela primeira vez.|Return to the graveyard after heading to the village for the first time.",["Dough","Pastry dough","Bread"]],
+ ["Good Carbs","Carboidratos bons","",[],null,"Entregue um Machado I ao lenhador.|Deliver an Axe I to the woodcutter.",["Lasagna","Pasta"]],
+ ["Beer Snacks","Petiscos de cerveja","",[],null,"Fale com o Horadric depois de obter uma Cebola de bronze (1 estrela).|Talk to Horadric after obtaining a bronze-star (1-star) Onion.",["Onion rings","Toasts with onions"]],
+ ["Fish Dishes","Pratos de peixe","",[],null,"Pergunte ao faroleiro sobre cozinhar peixe.|Ask the lighthouse keeper about cooking fish.",["Baked fish","Fish soup","Fish nuggets"]],
+ ["Kebab","Espetinho","",[],null,"Entregue 4× Filé de peixe de qualidade prateado (2 estrelas) ao Barão cigano.|Deliver 4× silver-star (2-star) Quality fish fillet to the Gypsy baron.",["Baked kebab"]],
+ ["Fish Delicacies","Delícias de peixe","",[],null,"Compre da Srta. Chain (Miss Chain) por 8 moedas de prata e 30 de cobre.|Purchase from Miss Chain for 8 silver and 30 copper coins.",["Baked salmon","Royal fish"]],
+ ["Nectar of the Gods","Néctar dos deuses","",[],null,"Entregue uma Caneca de cerveja dourada (3 estrelas) ao Horadric.|Deliver a gold-star (3-star) A mug of beer to Horadric.",["A mug of mead"]],
+ ["Simple snacks","Petiscos simples","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 1 moeda de prata.|Game of Crone DLC: purchase from the Cook for 1 silver coin.",["Grated carrot","Grated beets","Boiled egg"]],
+ ["Vegetable set","Conjunto de legumes","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 3 moedas de prata.|Game of Crone DLC: purchase from the Cook for 3 silver coins.",["Vegetable salad","Vegetable stew","Creamy vegetable soup"]],
+ ["Milk processing","Processamento de leite","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 2 moedas de prata e 50 de cobre.|Game of Crone DLC: purchase from the Cook for 2 silver and 50 copper coins.",["Cheese","Butter","Cream of mushroom soup"]],
+ ["In Lentil We Trust","Na lentilha confiamos","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 3 moedas de prata e 50 de cobre.|Game of Crone DLC: purchase from the Cook for 3 silver and 50 copper coins.",["Lentil porridge","Fancy lentil soup","Lentil cutlets"]],
+ ["Patties","Bolinhos","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 7 moedas de prata e 50 de cobre.|Game of Crone DLC: purchase from the Cook for 7 silver and 50 copper coins.",["Vegetable patty","Mushroom patty","Cheese patty"]],
+ ["Jelly Desserts","Sobremesas de geleia","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 8 moedas de prata.|Game of Crone DLC: purchase from the Cook for 8 silver coins.",["Panna cotta","Honey pudding","Berry pudding"]],
+ ["Cheese Dishes","Pratos de queijo","",[],null,"DLC Game of Crone: compre da Cozinheira (Cook) por 6 moedas de prata e 50 de cobre.|Game of Crone DLC: purchase from the Cook for 6 silver and 50 copper coins.",["Cheese cake","Cheese pie"]],
+ ["Honey Cake","Bolo de mel","",[],null,"DLC Game of Crone: fale com a Cozinheira (Cook) depois de construir as duas colmeias para ela no acampamento de refugiados.|Game of Crone DLC: talk with the Cook after building the two bee hives for her in the refugee camp.",["Honey cake"]]
+ ]},
+{id:"spiritualism", pt:"Espiritualismo", en:"Spiritualism", icon:"skull",
+ d:{pt:"DLC Better Save Soul: produtos de alma e cura de pecados. Abre ao falar com o Smiler. Custos também usam pontos de alma.",
+    en:"Better Save Soul DLC: soul products and healing sins. Opens by talking to Smiler. Costs also use soul points."},
+ techs:[
+ ["Beginner healer","Curandeiro iniciante","",[],null,"Fale com o Smiler.|Talk to Smiler.",["Blueprint: Soul container I","Blueprint: Organ Workbench"]],
+ ["Healer enthusiast","Curandeiro entusiasta","",["Beginner healer"],[10,15,0,10],"",["Blueprint: Extension: Healing from pride","Create: Remote Craft Control"]],
+ ["Stone grave fence","Cerca de pedra do túmulo","",["Healer enthusiast"],[50,50,0],"",["Create: Stone grave fence VI","Create: Stone grave fence VII","Create: Stone grave fence VIII"]],
+ ["Prays for souls","Orações pelas almas","",[],[25,50,0],"Pré-requisito não listado na tabela da wiki.|Prerequisite not listed in the wiki table.",["Create: Prayer for souls' repose","Create: Prayer for souls' contentment","Create: Prayer for souls' thorough cleansing"]],
+ ["Updated Equipment","Equipamento atualizado","",[],[20,15,0],"Pré-requisito não listado na tabela da wiki.|Prerequisite not listed in the wiki table.",["Blueprint: Soul container II","Blueprint: Soul extractor II"]],
+ ["Useful equipment","Equipamento útil","",[],[50,30,0],"Pré-requisito não listado na tabela da wiki.|Prerequisite not listed in the wiki table.",["Blueprint: Wall Crematorium","Blueprint: Soul receiver"]],
+ ["Marble grave fence","Cerca de mármore do túmulo","",["Stone grave fence"],[100,75,0],"",["Create: Marble grave fence VI","Create: Marble grave fence VII","Create: Marble grave fence VIII"]],
+ ["Experienced healer","Curandeiro experiente","",["Updated Equipment"],[15,20,0,15],"",["Blueprint: Extension: healing from wrath","Blueprint: Extension: healing from gluttony"]],
+ ["Stone Gravestones","Lápides de pedra","",["Experienced healer"],[80,150,0],"",["Create: Stone sculpture V","Create: Stone sculpture VI"]],
+ ["Exquisite writing","Escrita requintada","",[],[40,35,10],"Pré-requisito não listado na tabela da wiki.|Prerequisite not listed in the wiki table.",["Create: Story","Create: Chapter","Create: Book"]],
+ ["Updated Equipment II","Equipamento atualizado II","",[],[30,20,0],"Pré-requisito não listado na tabela da wiki.|Prerequisite not listed in the wiki table.",["Blueprint: Soul container III","Blueprint: Soul extractor III"]],
+ ["Simplified Farming","Agricultura simplificada","",[],[30,50,0],"Pré-requisito não listado na tabela da wiki.|Prerequisite not listed in the wiki table.",["Create: Boost fertilizer I","Create: Quality fertilizer I"]],
+ ["Marble Gravestones","Lápides de mármore","",["Stone Gravestones"],[120,170,0],"",["Create: Marble sculpture V","Create: Marble sculpture VI"]],
+ ["Professional healer","Curandeiro profissional","",["Updated Equipment II"],[25,25,0,30],"",["Blueprint: Extension: healing from sloth","Blueprint: Extension: healing from lust","Blueprint: Extension: healing from envy"]]
+ ]}
+];
+/* Traduções dos desbloqueios que não são itens da ficha */
+var TECH_UNLOCK_PT = {
+ "A carved piece of marble":"Pedaço entalhado de mármore","Apple":"Maçã","Axe II":"Machado II","Axeman":"Lenhador (perk)",
+ "Beekeeper":"Apicultor (perk)","Berry":"Fruta vermelha","Big Guy":"Grandão (perk)","Blacksmith":"Ferreiro (perk)",
+ "Bottle of apple ferment":"Garrafa de fermentado de maçã","Bottle of berry ferment":"Garrafa de fermentado de frutas",
+ "Butcher":"Açougueiro (perk)","Cardinal":"Cardeal (perk)","Carpenter":"Carpinteiro (perk)","Carved wood":"Madeira entalhada",
+ "Cultist":"Cultista (perk)","Curious Mind":"Mente curiosa (perk)","Damask sword with gem":"Espada damasco com gema",
+ "Diamond":"Diamante","Engineer":"Engenheiro (perk)","Farmer":"Fazendeiro (perk)","Fireman":"Bombeiro (perk)",
+ "Gold jewelry details":"Detalhes de joalheria de ouro","Gold ore":"Minério de ouro","Gravestone II":"Lápide II",
+ "Gravestone III":"Lápide III","Incense":"Incenso","Incense II":"Incenso II","Iron hammer":"Martelo de ferro",
+ "Jeweler":"Joalheiro (perk)","Jewelry":"Joia","Journalist":"Jornalista (perk)","Lens":"Lente",
+ "Marble cross":"Cruz de mármore","Marble cross II":"Cruz de mármore II","Marble grave fence II":"Cerca de mármore do túmulo II",
+ "Marble grave fence III":"Cerca de mármore do túmulo III","Marble grave fence IV":"Cerca de mármore do túmulo IV",
+ "Marble grave fence V":"Cerca de mármore do túmulo V","Marble gravestone III":"Lápide de mármore III",
+ "Marble plinth":"Plinto de mármore","Marble repair kit":"Kit de conserto de mármore","Marble sculpture II":"Escultura de mármore II",
+ "Marble sculpture III":"Escultura de mármore III","Marble sculpture IV":"Escultura de mármore IV",
+ "Marble sculpture V":"Escultura de mármore V","Marble sculpture VI":"Escultura de mármore VI","Mason":"Pedreiro (perk)",
+ "Master Gatherer":"Coletor mestre (perk)","Miner":"Minerador (perk)","Paper glop":"Pasta de papel",
+ "Pickaxe II":"Picareta II","Pigskin paper":"Papel de pele de porco","Playwright":"Dramaturgo (perk)",
+ "Prayer for excellence":"Oração pela excelência","Prayer for imagination":"Oração pela imaginação",
+ "Prayer for prosperity":"Oração pela prosperidade","Prayer for protection":"Oração pela proteção",
+ "Prayer for repentance":"Oração pelo arrependimento","Prayer for repose":"Oração pelo repouso",
+ "Prayer for retribution":"Oração pela retribuição","Prayer for shoots and roots":"Oração pelos brotos e raízes",
+ "Preacher":"Pregador (perk)","Pyrite":"Pirita","Sand":"Areia","Scientist":"Cientista (perk)","Shovel II":"Pá II",
+ "Silver ore":"Minério de prata","Stained glass window":"Vitral","Steel armor":"Armadura de aço",
+ "Steel chisel":"Cinzel de aço","Steel sword":"Espada de aço","Steel sword with gem":"Espada de aço com gema",
+ "Stone cross II":"Cruz de pedra II","Stone grave fence":"Cerca de pedra do túmulo",
+ "Stone grave fence III":"Cerca de pedra do túmulo III","Stone grave fence IV":"Cerca de pedra do túmulo IV",
+ "Stone grave fence V":"Cerca de pedra do túmulo V","Stone plinth":"Plinto de pedra",
+ "Stone sculpture II":"Escultura de pedra II","Stone sculpture III":"Escultura de pedra III",
+ "Stone sculpture IV":"Escultura de pedra IV","Stone sculpture V":"Escultura de pedra V",
+ "Stone sculpture VI":"Escultura de pedra VI","Surgeon":"Cirurgião (perk)","Sword Master":"Mestre da espada (perk)",
+ "Wine Master":"Mestre do vinho (perk)","Wood wedge":"Cunha de madeira","Writer":"Escritor (perk)",
+ "Preparation place":"Local de preparação","Pallet":"Palete","Preparation place II":"Local de preparação II",
+ "Double pallet":"Palete duplo","Embalming table":"Mesa de embalsamamento","Mortuary rack":"Prateleira do necrotério",
+ "Embalming table II":"Mesa de embalsamamento II","Fridge pallet":"Palete gelado","Resurrection table":"Mesa de ressurreição",
+ "Porter station":"Estação de carregador","Alchemy mill":"Moinho de alquimia","Alchemy workbench (tier I)":"Bancada de alquimia I",
+ "Hand mixer":"Misturador manual","Church workbench":"Bancada da igreja","Alchemy rack":"Prateleira de alquimia",
+ "Alchemy workbench (tier II)":"Bancada de alquimia II","Distillation cube":"Cubo de destilação",
+ "Distillation cube II":"Cubo de destilação II","Zombie alchemy decomposer":"Decompositor de alquimia zumbi",
+ "Zombie alchemy workbench":"Bancada de alquimia zumbi","Candelabra I":"Candelabro I","Candelabra II":"Candelabro II",
+ "Candelabra III":"Candelabro III","Church bench":"Banco da igreja","Confessional":"Confessionário",
+ "Wooden church shrine":"Santuário de madeira da igreja","Soft church bench":"Banco macio da igreja",
+ "Confessional II":"Confessionário II","Stone church shrine":"Santuário de pedra da igreja",
+ "Incense burner":"Incensário","Incense burner II":"Incensário II","Place for burning corpses":"Local para queimar cadáveres",
+ "Stone columbarium":"Columbário de pedra","Wooden prayer station":"Estação de oração de madeira","Lawn":"Gramado",
+ "Marble columbarium":"Columbário de mármore","Stone prayer station":"Estação de oração de pedra",
+ "Marble flagstones":"Lajes de mármore","Lantern":"Lanterna","Study table":"Mesa de estudo","Old books":"Livros velhos",
+ "Desk":"Mesa","Random text generator":"Gerador de texto aleatório","Scrollshelf":"Prateleira de pergaminhos",
+ "Bookshelf":"Estante de livros","Desk II":"Mesa II","Paper press":"Prensa de papel","Printing press":"Prensa de impressão",
+ "Printing press II":"Prensa de impressão II","Empty garden bed":"Canteiro vazio","Trunk":"Baú",
+ "Garden bed with sticks":"Canteiro com gravetos","Zombie farm":"Fazenda zumbi","Compost heap":"Pilha de compostagem",
+ "Brewing stand":"Suporte de cervejaria","Zombie-brewery":"Cervejaria zumbi","Fermentation barrel":"Barril de fermentação",
+ "Alcohol distiller":"Destilador de álcool","Place for the berry bush":"Local para o arbusto de frutas",
+ "Place for the apple tree":"Local para a macieira","Vine trellis":"Treliça de videira","Zombie vineyard":"Vinhedo zumbi",
+ "Vine press":"Prensa de uvas","Wine making barrel":"Barril de vinificação","Zombie-winery":"Vinícola zumbi",
+ "Bee hive":"Colmeia","Furnace":"Forno","Wooden anvil":"Bigorna de madeira","Anvil":"Bigorna","Anvil II":"Bigorna II",
+ "Water pump":"Bomba de água","Furnace II":"Forno II","Lantern network":"Rede de lanternas",
+ "Place for lantern":"Local para lanterna","Furnace III":"Forno III","Jewelry table":"Mesa de joalheria",
+ "Timber stockpile":"Depósito de toras","Small tree felling":"Derrubar árvores pequenas","Sawhorse":"Cavalete",
+ "Chopping spot":"Local de corte","Big tree felling":"Derrubar árvores grandes","Start building sawmill":"Começar a serraria",
+ "Carpenter's workbench":"Bancada de carpinteiro","Carpenter's workbench II":"Bancada de carpinteiro II",
+ "Circular saw":"Serra circular","Stone stockpile":"Depósito de pedra","Stone rock":"Pedra (rocha)",
+ "Stone cutter":"Cortador de pedra","Stone cutter II":"Cortador de pedra II","Big marble rock":"Rocha grande de mármore",
+ "Zombie stone quarry":"Pedreira de pedra zumbi","Zombie marble quarry":"Pedreira de mármore zumbi",
+ "Iron ore stockpile":"Depósito de minério de ferro","Zombie ore mine":"Mina de minério zumbi",
+ "Potter's wheel":"Roda de oleiro","Soul container I":"Recipiente de alma I","Organ Workbench":"Bancada de órgãos",
+ "Extension: Healing from pride":"Extensão: cura do orgulho","Remote Craft Control":"Controle remoto de fabricação",
+ "Soul container II":"Recipiente de alma II","Soul extractor II":"Extrator de alma II",
+ "Wall Crematorium":"Crematório de parede","Soul receiver":"Receptor de alma",
+ "Extension: healing from wrath":"Extensão: cura da ira","Extension: healing from gluttony":"Extensão: cura da gula",
+ "Soul container III":"Recipiente de alma III","Soul extractor III":"Extrator de alma III",
+ "Extension: healing from sloth":"Extensão: cura da preguiça","Extension: healing from lust":"Extensão: cura da luxúria",
+ "Extension: healing from envy":"Extensão: cura da inveja","Swamp iron":"Ferro do pântano",
+ "Stone grave fence VI":"Cerca de pedra do túmulo VI","Stone grave fence VII":"Cerca de pedra do túmulo VII",
+ "Stone grave fence VIII":"Cerca de pedra do túmulo VIII","Marble grave fence VI":"Cerca de mármore do túmulo VI",
+ "Marble grave fence VII":"Cerca de mármore do túmulo VII","Marble grave fence VIII":"Cerca de mármore do túmulo VIII",
+ "Prayer for souls' repose":"Oração pelo repouso das almas","Prayer for souls' contentment":"Oração pelo contentamento das almas",
+ "Prayer for souls' thorough cleansing":"Oração pela purificação completa das almas"
+};
+var TECH_PREFIX_PT = {"Blueprint":"Projeto","Create":"Criar","Extract":"Extrair","Gathering":"Coletar","Perk":"Perk","Recipe":"Receita"};
+function techObj(branch, row){
+  return {branch:branch, en:row[0], pt:row[1], group:row[2], pre:row[3], cost:row[4], note:row[5], unlocks:row[6],
+          id:branch.id + "|" + row[0]};
+}
+function allTechs(){
+  var out = [];
+  TECH_BRANCHES.forEach(function(b){ b.techs.forEach(function(r){ out.push(techObj(b, r)); }); });
+  return out;
+}
+function techById(id){
+  var found = null;
+  allTechs().forEach(function(t){ if(t.id === id) found = t; });
+  return found;
+}
+function techByName(en, branchId){
+  var list = allTechs(), found = null;
+  list.forEach(function(t){ if(t.en === en && t.branch.id === branchId) found = t; });
+  if(!found) list.forEach(function(t){ if(!found && t.en === en) found = t; });
+  return found;
+}
+function techName(t){ return lang === "pt" ? t.pt : t.en; }
+function techAlt(t){ return lang === "pt" ? t.en : t.pt; }
+function techBranchName(b){ return lang === "pt" ? b.pt : b.en; }
+function techGroup(t){
+  if(!t.group) return "";
+  var parts = t.group.split("|");
+  return lang === "pt" ? parts[0] : (parts[1] || parts[0]);
+}
+function techNote(t){
+  if(!t.note) return "";
+  var parts = t.note.split("|");
+  return lang === "pt" ? parts[0] : (parts[1] || parts[0]);
+}
+function techDepth(t, seen){
+  seen = seen || {};
+  if(seen[t.id]) return 0;
+  seen[t.id] = true;
+  if(!t.pre.length) return 0;
+  var d = 0;
+  t.pre.forEach(function(en){
+    var p = techByName(en, t.branch.id);
+    if(p) d = Math.max(d, techDepth(p, seen) + 1);
+  });
+  return d;
+}
+function techPath(t){
+  var seen = {}, order = [];
+  function visit(x){
+    if(seen[x.id]) return;
+    seen[x.id] = true;
+    x.pre.forEach(function(en){
+      var p = techByName(en, x.branch.id);
+      if(p) visit(p);
+    });
+    order.push(x);
+  }
+  visit(t);
+  return order;
+}
+function techPathCost(t){
+  var total = [0,0,0,0];
+  techPath(t).forEach(function(x){
+    if(x.cost) x.cost.forEach(function(v,i){ total[i] += v || 0; });
+  });
+  return total;
+}
+function costHTML(cost){
+  var pt = lang === "pt";
+  if(!cost) return '<span class="cost"><span class="pt">' + esc(pt ? "sem pontos" : "no points") + "</span></span>";
+  var labels = pt ? ["vermelhos","verdes","azuis","de alma"] : ["red","green","blue","soul"];
+  var cls = ["r","g","b","soul"], out = [];
+  cost.forEach(function(v,i){
+    if(v) out.push('<span class="pt"><span class="dot ' + cls[i] + '"></span>' + v + " " + labels[i] + "</span>");
+  });
+  return '<span class="cost">' + (out.length ? out.join("") :
+    '<span class="pt">' + esc(pt ? "sem pontos" : "no points") + "</span>") + "</span>";
+}
+function unlockHTML(u){
+  var pt = lang === "pt", prefix = "", name = u, m = u.match(/^([A-Za-z]+): (.+)$/);
+  if(m){ prefix = m[1]; name = m[2]; }
+  var label = pt ? (ITEM_PT[name] || TECH_UNLOCK_PT[name] || name) : name;
+  var pre = prefix ? ((pt && TECH_PREFIX_PT[prefix]) || prefix) + ": " : "";
+  if(ITEM_PT[name] || ITEM_ICON[name]){
+    return '<button type="button" class="unlock-chip" data-item="' + escAttr(name) + '">'
+      + itemIcon(name, "sm") + "<span>" + esc(pre + label) + "</span></button>";
+  }
+  return '<span class="unlock-chip plain">' + esc(pre + label) + "</span>";
+}
+function techMatches(t){
+  if(techBranch !== "all" && t.branch.id !== techBranch) return false;
+  if(!techQuery) return true;
+  var hay = t.en + " " + t.pt + " " + t.branch.en + " " + t.branch.pt + " " + t.group + " "
+    + t.pre.join(" ") + " " + t.unlocks.join(" ") + " "
+    + t.unlocks.map(function(u){
+        var n = u.replace(/^[A-Za-z]+: /, "");
+        return (ITEM_PT[n] || "") + " " + (TECH_UNLOCK_PT[n] || "");
+      }).join(" ");
+  return norm(hay).indexOf(norm(techQuery)) !== -1;
+}
+function techCardHTML(t){
+  var pt = lang === "pt";
+  function T(x, y){ return pt ? x : y; }
+  var depth = techDepth(t);
+  var indent = Math.min(depth, 5) * 12;
+  var pre = t.pre.length
+    ? '<p class="pre">' + esc(T("Vem depois de: ", "Comes after: "))
+      + t.pre.map(function(en){
+          var p = techByName(en, t.branch.id);
+          return "<b>" + esc(p ? techName(p) : en) + "</b>";
+        }).join(" + ") + "</p>"
+    : '<p class="pre">' + esc(T("Início do ramo (sem pré-requisito de tecnologia).", "Start of the branch (no technology prerequisite).")) + "</p>";
+  var note = techNote(t);
+  return '<article class="tech-card' + (techSel === t.id ? " sel" : "") + '" style="margin-left:' + indent + 'px">'
+    + '<div class="tc-head"><div style="flex:1;min-width:0"><h3>' + esc(techName(t)) + "</h3>"
+    + '<p class="orig">' + esc(techAlt(t)) + (techGroup(t) ? " · " + esc(techGroup(t)) : "")
+    + " · " + esc(T("nível ", "tier ") + (depth + 1)) + "</p></div>"
+    + costHTML(t.cost) + "</div>"
+    + pre
+    + (note ? '<p class="pre">' + esc(note) + "</p>" : "")
+    + '<div class="unlocks"><span>' + esc(T("Destrava:", "Unlocks:")) + "</span>"
+    + t.unlocks.map(unlockHTML).join("") + "</div>"
+    + '<div class="day-actions" style="margin-top:10px"><button type="button" class="btn" data-tech="'
+    + escAttr(t.id) + '">' + icon("tech") + esc(T("Ver caminho até aqui", "See the path here")) + "</button></div>"
+    + "</article>";
+}
+function techDetailHTML(t){
+  var pt = lang === "pt";
+  function T(x, y){ return pt ? x : y; }
+  var path = techPath(t), total = techPathCost(t);
+  var dependents = allTechs().filter(function(x){
+    return x.pre.indexOf(t.en) !== -1 && techByName(t.en, x.branch.id) && techByName(t.en, x.branch.id).id === t.id;
+  });
+  var h = '<article class="card tech-detail" id="techDetail">'
+    + '<span class="tag amber">' + esc(techBranchName(t.branch)) + (techGroup(t) ? " · " + esc(techGroup(t)) : "") + "</span>"
+    + "<h3>" + esc(techName(t)) + '</h3><p class="orig">' + esc(techAlt(t)) + "</p>"
+    + "<p><b>" + esc(T("Custo desta tecnologia: ", "Cost of this technology: ")) + "</b>" + costHTML(t.cost) + "</p>";
+  if(techNote(t)) h += "<p>" + esc(techNote(t)) + "</p>";
+  h += "<p><b>" + esc(T("Caminho até ela", "Path to it")) + "</b> "
+    + esc(T("(na ordem; toque numa etapa para abrir):", "(in order; tap a step to open it):")) + "</p>"
+    + '<div class="path">' + path.map(function(x, i){
+        return (i ? '<span class="arr">→</span>' : "")
+          + '<button type="button" class="path-chip' + (x.id === t.id ? " cur" : "") + '" data-tech="'
+          + escAttr(x.id) + '">' + esc(techName(x)) + "</button>";
+      }).join("") + "</div>"
+    + "<p><b>" + esc(T("Custo total do caminho: ", "Total path cost: ")) + "</b>" + costHTML(total)
+    + " " + esc(T("(somando ela e todos os pré-requisitos, uma vez cada; eventos/compras à parte).",
+                  "(her plus every prerequisite, once each; events/purchases aside).")) + "</p>"
+    + '<div class="unlocks" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span><b>'
+    + esc(T("Destrava:", "Unlocks:")) + "</b></span>" + t.unlocks.map(unlockHTML).join("") + "</div>";
+  if(dependents.length){
+    h += "<p style=\"margin-top:12px\"><b>" + esc(T("Libera depois:", "Unlocks next:")) + "</b></p>"
+      + '<div class="path">' + dependents.map(function(x){
+          return '<button type="button" class="path-chip" data-tech="' + escAttr(x.id) + '">'
+            + esc(techName(x)) + "</button>";
+        }).join("") + "</div>";
+  }
+  return h + "</article>";
+}
+function renderTech(){
+  var pt = lang === "pt";
+  function T(x, y){ return pt ? x : y; }
+  var h = sectionTitle("techMapTitle", "techMapLead");
+  h += '<div class="tech-legend">'
+    + '<span><span class="dot r"></span>' + esc(T("vermelhos: trabalho manual", "red: hand-crafting")) + "</span>"
+    + '<span><span class="dot g"></span>' + esc(T("verdes: natureza", "green: nature")) + "</span>"
+    + '<span><span class="dot b"></span>' + esc(T("azuis: espiritual/alquimia", "blue: spiritual/alchemy")) + "</span>"
+    + '<span><span class="dot soul"></span>' + esc(T("alma (DLC Better Save Soul)", "soul (Better Save Soul DLC)")) + "</span></div>";
+  h += '<div class="map-tools"><label class="map-search">'
+    + '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
+    + '<span class="sr">' + esc(T("Buscar tecnologia", "Search technology")) + "</span>"
+    + '<input id="techSearch" type="search" autocomplete="off" placeholder="'
+    + escAttr(T("Buscar tecnologia ou item… (ex.: aço, velas, Steel)", "Search technology or item… (e.g. steel, candles)"))
+    + '" value="' + escAttr(techQuery) + '"></label>';
+  h += '<div class="chips"><button type="button" data-branch="all" class="'
+    + (techBranch === "all" ? "on" : "") + '">' + esc(T("Todos os ramos", "All branches")) + "</button>"
+    + TECH_BRANCHES.map(function(b){
+        return '<button type="button" data-branch="' + b.id + '" class="'
+          + (techBranch === b.id ? "on" : "") + '">' + esc(techBranchName(b)) + "</button>";
+      }).join("") + "</div></div>";
+  var sel = techSel ? techById(techSel) : null;
+  if(sel) h += techDetailHTML(sel);
+  var totalShown = 0;
+  TECH_BRANCHES.forEach(function(b){
+    if(techBranch !== "all" && techBranch !== b.id) return;
+    var list = b.techs.map(function(r){ return techObj(b, r); }).filter(techMatches);
+    if(!list.length) return;
+    totalShown += list.length;
+    h += '<h2 class="sec">' + esc(techBranchName(b)) + "</h2>"
+      + '<p class="lead">' + esc(L(b.d)) + " "
+      + esc(T(list.length + (list.length === 1 ? " tecnologia" : " tecnologias") + " neste ramo; a indentação mostra a profundidade na cadeia de pré-requisitos.",
+              list.length + (list.length === 1 ? " technology" : " technologies") + " in this branch; indentation shows depth in the prerequisite chain.")) + "</p>"
+      + '<div class="tech-list">' + list.map(techCardHTML).join("") + "</div>";
+  });
+  if(!totalShown) h += '<div class="empty">' + esc(L(UI.noResults)) + "</div>";
+  h += '<p class="tap-hint" style="margin-top:16px">'
+    + esc(T("Lista, custos e pré-requisitos conferidos na wiki oficial. Nomes em português são tradução consistente; o nome em inglês fica ao lado como referência.",
+            "List, costs and prerequisites checked on the official wiki. Portuguese names are a consistent translation; the English name sits beside them as a reference."))
+    + ' <a href="https://graveyardkeeper.fandom.com/wiki/Technologies" target="_blank" rel="noopener">'
+    + esc(T("Technologies na wiki", "Technologies on the wiki")) + "</a></p>";
+  return h;
+}
+function bindTech(){
+  if(view !== "tech") return;
+  var search = document.getElementById("techSearch");
+  if(search) search.addEventListener("input", function(e){
+    techQuery = e.target.value.trim();
+    render();
+    var s2 = document.getElementById("techSearch");
+    if(s2){ s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); }
+  });
+  document.querySelectorAll("[data-branch]").forEach(function(b){
+    b.onclick = function(){ techBranch = b.getAttribute("data-branch"); render(); };
+  });
+  document.querySelectorAll("[data-tech]").forEach(function(b){
+    b.onclick = function(){
+      techSel = b.getAttribute("data-tech");
+      render();
+      var el = document.getElementById("techDetail");
+      if(el) el.scrollIntoView({behavior:"instant", block:"start"});
+    };
+  });
+}
+
 function renderMore(){
   var pt = lang === "pt";
   function T(x, y){ return pt ? x : y; }
@@ -2426,6 +3099,10 @@ function renderMore(){
     }).join("") + "</div>";
   });
   h += sectionTitle("techTitle", "techLead") + cards(TECH);
+  h += '<div class="callout"><p><strong>' + esc(T("Quer a árvore inteira? ", "Want the whole tree? ")) + "</strong>"
+    + esc(T("O mapa de tecnologias lista todos os 8 ramos com custo, pré-requisitos e o que cada tecnologia destrava — com busca e o caminho até cada uma.", "The technology map lists all 8 branches with costs, prerequisites and what each technology unlocks — with search and the path to each one.")) + "</p>"
+    + '<div class="day-actions"><button type="button" class="btn primary" data-go="tech">' + icon("tech")
+    + esc(T("Abrir o mapa de tecnologias", "Open the technology map")) + "</button></div></div>";
   /* Cemitério, cadáveres e túmulos — calculadora é seção própria */
   h += sectionTitle("graveTitle", null, "guide-grave") + cards(GRAVE);
   h += '<div class="callout"><p><strong>' + esc(T("Chegou um cadáver? ", "A corpse just arrived? ")) + "</strong>"
@@ -2458,13 +3135,13 @@ function render(){
   document.getElementById("heroBadges").innerHTML = UI.badges[lang].map(function(b){
     return '<span class="badge">'+esc(b)+'</span>'; }).join("");
   document.getElementById("hero").style.display = view==="home" && !query ? "" : "none";
-  var views = {home:renderHome, recipes:renderRecipes, npcs:renderNpcs, map:renderMap, skulls:renderSkulls, more:renderMore, item:renderItem, npc:renderNpc};
+  var views = {home:renderHome, recipes:renderRecipes, npcs:renderNpcs, map:renderMap, skulls:renderSkulls, tech:renderTech, more:renderMore, item:renderItem, npc:renderNpc};
   Object.keys(views).forEach(function(k){
     var el = document.getElementById("view-"+k);
     el.className = "view" + (k===view ? " on" : "");
     el.innerHTML = k===view ? views[k]() : "";
   });
-  var icons = {home:"home",recipes:"book",npcs:"users",map:"map",skulls:"skull",more:"church"};
+  var icons = {home:"home",recipes:"book",npcs:"users",map:"map",skulls:"skull",tech:"tech",more:"church"};
   document.getElementById("bottomNav").innerHTML = Object.keys(icons).map(function(k){
     return '<button type="button" data-go="'+k+'" class="'+((k===view||(view==="item"&&k==="recipes")||(view==="npc"&&k==="npcs"))?"on":"")+'">'+icon(icons[k])+esc(L(UI.nav[k]))+'</button>';
   }).join("");
@@ -2508,12 +3185,14 @@ function bindDynamic(){
     };
   });
   bindSkulls();
+  bindTech();
 }
 document.getElementById("langPt").onclick = function(){ lang="pt"; render(); };
 document.getElementById("langEn").onclick = function(){ lang="en"; render(); };
 document.getElementById("globalSearch").addEventListener("input", function(e){
   query = e.target.value.trim();
   if(view==="map"){ mapQuery = query; var f = bestLocMatch(); if(f) selectedLoc = f.id; }
+  else if(view==="tech"){ techQuery = query; }
   else if(query && view!=="recipes" && view!=="npcs"){ view = "recipes"; historyStack = []; }
   render();
   var s = document.getElementById("globalSearch");
